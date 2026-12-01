@@ -1,5 +1,5 @@
 /* Offline cache: the app files + every CDN library/font are stored the first time the app is opened online. */
-const VER = 'cm-v1';
+const VER = 'cm-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VER).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
