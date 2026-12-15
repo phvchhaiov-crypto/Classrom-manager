@@ -1708,7 +1708,7 @@
     field("\u179F\u17B7\u179F\u17D2\u179F\u1788\u17D2\u1798\u17C4\u17C7\u17D6", d.st.name, LX + 4, LX + 360, 42, 23);
     field("\u1790\u17D2\u1793\u17B6\u1780\u17CB\u1791\u17B8\u17D6", S.className, LX + 372, LX + 510, 42, 23);
     field("\u1786\u17D2\u1793\u17B6\u17C6\u179F\u17B7\u1780\u17D2\u179F\u17B6\u17D6", yr, LX + 522, LX + LW - 6, 42, 23);
-    const lc = [236, 72, 72, 72, 72, 72, 72, 152];
+    const lc = [206, 64, 64, 64, 64, 64, 64, 230];
     const lx = [LX];
     lc.forEach((w, i) => lx.push(lx[i] + w));
     const n = d.rows.length, titleH = 44, hA = 56, hB = 50, hR = 44;
@@ -1733,7 +1733,8 @@
         cell(lx[1 + i * 2], y, lc[1], rh, p[0], { bold: 1 });
         cell(lx[2 + i * 2], y, lc[2], rh, p[1], { bold: 1 });
       });
-      cell(lx[7], y, lc[7], rh, r.teacher, { fs: 22 });
+      cell(lx[7], y, lc[7], rh, "");
+      if (r.teacher) fit(r.teacher, lx[7] + 78, y + rh / 2 + 1, lc[7] - 78, 22, "c");
       y += rh;
     });
     cell(LX, y, LW, hR, "\u179B\u1791\u17D2\u1792\u1795\u179B", { bold: 1, fs: 26 });
@@ -1760,7 +1761,7 @@
     field("\u179F\u17D2\u179A\u17B8\u17D6", d.cls.f ? String(d.cls.f) : "", RX + 625, RX + 725, 42, 23);
     txt("\u1793\u17B6\u1780\u17CB", RX + 730, 42, "23px " + BODYF);
     let ry = top;
-    const eh = 54, th = 44;
+    const eh = 46, th = 40;
     const sect = (title, head, rows, lead) => {
       cell(RX, ry, RW, th, title, { bold: 1, fs: 26 });
       ry += th;
@@ -1806,14 +1807,14 @@
     c.lineTo(mid, ry + ch - 20);
     c.stroke();
     txt("\u1794\u17B6\u1793\u1783\u17BE\u1789 \u1793\u17B7\u1784\u17AF\u1780\u1797\u17B6\u1796", RX + 215, ry + 120, "24px " + BODYF, "center");
-    txt("\u1790\u17D2\u1784\u17C3\u1791\u17B8.........\u1781\u17C2..........\u1786\u17D2\u1793\u17B6\u17C6\u17E2\u17E0.....", RX + 215, ry + 175, "21px " + BODYF, "center");
-    txt(info.titleP || "\u1793\u17B6\u1799\u1780", RX + 215, ry + 220, "24px " + BODYF, "center");
-    if (info.nameP) txt(info.nameP, RX + 215, ry + 272, "bold 24px " + BODYF, "center");
+    txt("\u1790\u17D2\u1784\u17C3\u1791\u17B8.........\u1781\u17C2..........\u1786\u17D2\u1793\u17B6\u17C6\u17E2\u17E0.....", RX + 215, ry + 190, "21px " + BODYF, "center");
+    txt(info.titleP || "\u1793\u17B6\u1799\u1780", RX + 215, ry + 235, "24px " + BODYF, "center");
+    if (info.nameP) txt(info.nameP, RX + 215, ry + 290, "bold 24px " + BODYF, "center");
     field("-\u179F\u17B8\u179B\u1792\u1798\u17CC\u179A\u179F\u17CB\u1793\u17C5", "", mid + 14, RX + RW - 12, ry + 92, 22);
     field("-\u178F\u17D2\u179A\u17BC\u179C\u1794\u17B6\u1793", "", mid + 14, RX + RW - 12, ry + 142, 22);
-    txt("\u1790\u17D2\u1784\u17C3\u1791\u17B8.........\u1781\u17C2..........\u1786\u17D2\u1793\u17B6\u17C6\u17E2\u17E0.....", mid + 185, ry + 175, "21px " + BODYF, "center");
-    txt("\u1782\u17D2\u179A\u17BC\u1791\u1791\u17BD\u179B\u1794\u1793\u17D2\u1791\u17BB\u1780\u1790\u17D2\u1793\u17B6\u1780\u17CB", mid + 185, ry + 220, "24px " + BODYF, "center");
-    if (info.nameT) txt(info.nameT, mid + 185, ry + 272, "bold 24px " + BODYF, "center");
+    txt("\u1790\u17D2\u1784\u17C3\u1791\u17B8.........\u1781\u17C2..........\u1786\u17D2\u1793\u17B6\u17C6\u17E2\u17E0.....", mid + 185, ry + 190, "21px " + BODYF, "center");
+    txt("\u1782\u17D2\u179A\u17BC\u1791\u1791\u17BD\u179B\u1794\u1793\u17D2\u1791\u17BB\u1780\u1790\u17D2\u1793\u17B6\u1780\u17CB", mid + 185, ry + 235, "24px " + BODYF, "center");
+    if (info.nameT) txt(info.nameT, mid + 185, ry + 290, "bold 24px " + BODYF, "center");
     return cv;
   }
   async function renderBook(spec, S) {
