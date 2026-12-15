@@ -1,8 +1,5 @@
 <title>Classroom Manager</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1e3a8a">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Moul&family=Siemreap&family=Noto+Sans+Khmer:wght@400..800&display=swap">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>
@@ -679,7 +676,7 @@
     const blkP = "<div><div>&nbsp;</div><div>&nbsp;</div><div>" + esc(g.topL) + '</div><div class="b">' + esc(g.titleP) + '</div><div class="sp">' + pic(im.stamp, "stamp") + '</div><div class="b">' + esc(g.nameP) + "</div></div>";
     const blkT = "<div><div>" + esc(g.lunar) + "</div><div>" + esc(g.solar) + '</div><div class="b">' + esc(g.titleT) + '</div><div>&nbsp;</div><div class="sp">' + pic(im.sigT, "sig") + '</div><div class="b">' + esc(g.nameT) + "</div></div>";
     const sign = spec.form ? '<div style="margin:14px 0 0 62%;line-height:2">\u1794\u17C6\u1796\u17C1\u1789\u1793\u17C5\u1790\u17D2\u1784\u17C3\u1791\u17B8 \u17D6 ' + esc(g.solar.replace(/^[^,]*,\s*/, "")) + "<br>\u1794\u17C6\u1796\u17C1\u1789\u178A\u17C4\u1799 \u17D6 " + esc(g.nameT) + "<br>\u17A0\u178F\u17D2\u1790\u179B\u17C1\u1781\u17B6 \u17D6 " + pic(im.sigT, "sig") + "</div>" : spec.sign === false ? "" : '<div class="sign">' + (g.swap ? blkT + blkP : blkP + blkT) + "</div>";
-    return '<!doctype html><html lang="km"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(spec.title || "\u178F\u17B6\u179A\u17B6\u1784") + '</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Moul&family=Siemreap&family=Noto+Sans+Khmer&display=swap"><style>body{font-family:"Khmer OS Siemreap","Siemreap","Noto Sans Khmer",serif;margin:0;padding:20px;color:#111;line-height:1.7;font-size:13px}.muol{font-family:"Khmer OS Muol Light","Khmer OS Muol","Moul","Noto Sans Khmer",serif}.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.top .c{text-align:center}.title{text-align:center;font-size:17px;margin:10px 0 0}.meta{text-align:center;margin-bottom:10px}table{border-collapse:collapse;margin:8px auto;width:100%}th,td{border:1px solid #223;padding:2px 7px;text-align:center}th{background:#eef0f8}td:nth-child(2){text-align:left}.foot{margin-top:10px}.sign{display:flex;justify-content:space-between;gap:20px;margin-top:18px}.sign>div{text-align:center;min-width:200px}.sp{height:80px;position:relative}.b{font-weight:700}.pb{margin-bottom:12px}.pb button{padding:6px 14px;font:inherit;border-radius:8px;border:1px solid #889;background:#fff;cursor:pointer}@media print{.pb{display:none}body{padding:8mm}}</style></head><body><div class="pb"><button onclick="window.print()">\u1794\u17C4\u17C7\u1796\u17BB\u1798\u17D2\u1796</button></div>' + (spec.form ? '<h1 class="title muol">' + esc(spec.title) + '</h1><div class="meta b">' + esc(spec.form.sub) + "</div>" + spec.form.rows.map((r) => '<div style="display:flex;justify-content:space-between;gap:12px">' + r.map((x) => "<span>" + esc(x) + "</span>").join("") + "</div>").join("") + '<div class="b">' + esc(spec.form.cls) + "</div>" : '<div class="top"><div><div>' + esc(S.ministry) + "</div><div>\u1781\u17C1\u178F\u17D2\u178F " + esc(S.province) + '</div><div class="muol">' + esc(S.school) + '</div></div><div class="c"><div class="muol">\u1796\u17D2\u179A\u17C7\u179A\u17B6\u1787\u17B6\u178E\u17B6\u1785\u1780\u17D2\u179A\u1780\u1798\u17D2\u1796\u17BB\u1787\u17B6</div><div class="muol">\u1787\u17B6\u178F\u17B7 \u179F\u17B6\u179F\u1793\u17B6 \u1796\u17D2\u179A\u17C7\u1798\u17A0\u17B6\u1780\u17D2\u179F\u178F\u17D2\u179A</div></div></div><h1 class="title muol">' + esc(spec.title) + '</h1><div class="meta">' + (spec.meta || []).map((m) => esc(m)).join(" &nbsp;\xB7&nbsp; ") + "</div>") + t + '<div class="foot">' + foot + "</div>" + sign + "</body></html>";
+    return '<!doctype html><html lang="km"><head><meta name="theme-color" content="#1d4ed8"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(spec.title || "\u178F\u17B6\u179A\u17B6\u1784") + '</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Moul&family=Siemreap&family=Noto+Sans+Khmer&display=swap"><style>body{font-family:"Khmer OS Siemreap","Siemreap","Noto Sans Khmer",serif;margin:0;padding:20px;color:#111;line-height:1.7;font-size:13px}.muol{font-family:"Khmer OS Muol Light","Khmer OS Muol","Moul","Noto Sans Khmer",serif}.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.top .c{text-align:center}.title{text-align:center;font-size:17px;margin:10px 0 0}.meta{text-align:center;margin-bottom:10px}table{border-collapse:collapse;margin:8px auto;width:100%}th,td{border:1px solid #223;padding:2px 7px;text-align:center}th{background:#eef0f8}td:nth-child(2){text-align:left}.foot{margin-top:10px}.sign{display:flex;justify-content:space-between;gap:20px;margin-top:18px}.sign>div{text-align:center;min-width:200px}.sp{height:80px;position:relative}.b{font-weight:700}.pb{margin-bottom:12px}.pb button{padding:6px 14px;font:inherit;border-radius:8px;border:1px solid #889;background:#fff;cursor:pointer}@media print{.pb{display:none}body{padding:8mm}}</style></head><body><div class="pb"><button onclick="window.print()">\u1794\u17C4\u17C7\u1796\u17BB\u1798\u17D2\u1796</button></div>' + (spec.form ? '<h1 class="title muol">' + esc(spec.title) + '</h1><div class="meta b">' + esc(spec.form.sub) + "</div>" + spec.form.rows.map((r) => '<div style="display:flex;justify-content:space-between;gap:12px">' + r.map((x) => "<span>" + esc(x) + "</span>").join("") + "</div>").join("") + '<div class="b">' + esc(spec.form.cls) + "</div>" : '<div class="top"><div><div>' + esc(S.ministry) + "</div><div>\u1781\u17C1\u178F\u17D2\u178F " + esc(S.province) + '</div><div class="muol">' + esc(S.school) + '</div></div><div class="c"><div class="muol">\u1796\u17D2\u179A\u17C7\u179A\u17B6\u1787\u17B6\u178E\u17B6\u1785\u1780\u17D2\u179A\u1780\u1798\u17D2\u1796\u17BB\u1787\u17B6</div><div class="muol">\u1787\u17B6\u178F\u17B7 \u179F\u17B6\u179F\u1793\u17B6 \u1796\u17D2\u179A\u17C7\u1798\u17A0\u17B6\u1780\u17D2\u179F\u178F\u17D2\u179A</div></div></div><h1 class="title muol">' + esc(spec.title) + '</h1><div class="meta">' + (spec.meta || []).map((m) => esc(m)).join(" &nbsp;\xB7&nbsp; ") + "</div>") + t + '<div class="foot">' + foot + "</div>" + sign + "</body></html>";
   }
   async function saveFile(filename, data) {
     let dl = null;
@@ -1652,11 +1649,179 @@
     });
     return { canvases: out, orient: "portrait", W, H, fs: FS };
   }
+  function drawSpread(d, S, info, W, H) {
+    const cv = document.createElement("canvas");
+    cv.width = W;
+    cv.height = H;
+    const c = cv.getContext("2d");
+    c.fillStyle = "#fff";
+    c.fillRect(0, 0, W, H);
+    c.textBaseline = "middle";
+    c.strokeStyle = "#222";
+    c.lineWidth = 1.8;
+    const txt = (t, x, y2, f, al, col) => {
+      c.font = f;
+      c.textAlign = al || "left";
+      c.fillStyle = col || "#111";
+      c.fillText(String(t === null || t === void 0 ? "" : t), x, y2);
+    };
+    const fit = (t, x, y2, w, f, al, bold, col) => {
+      t = String(t === null || t === void 0 ? "" : t);
+      let s = f;
+      c.font = (bold ? "bold " : "") + s + "px " + BODYF;
+      while (c.measureText(t).width > w - 10 && s > 12) {
+        s--;
+        c.font = (bold ? "bold " : "") + s + "px " + BODYF;
+      }
+      txt(t, al === "left" ? x + 6 : x + w / 2, y2, c.font, al === "left" ? "left" : "center", col);
+    };
+    const cell = (x, y2, w, h2, t, o) => {
+      o = o || {};
+      if (o.bg) {
+        c.fillStyle = o.bg;
+        c.fillRect(x, y2, w, h2);
+      }
+      c.strokeRect(x, y2, w, h2);
+      if (t !== "" && t !== void 0 && t !== null) fit(t, x, y2 + h2 / 2 + 1, w, o.fs || 24, o.al, o.bold, o.color);
+    };
+    const dots = (x1, x2, y2) => {
+      c.save();
+      c.setLineDash([2, 4]);
+      c.lineWidth = 1.2;
+      c.beginPath();
+      c.moveTo(x1, y2);
+      c.lineTo(x2, y2);
+      c.stroke();
+      c.restore();
+    };
+    const field = (label, val, x, x2, y2, f) => {
+      f = f || 25;
+      c.font = f + "px " + BODYF;
+      const lw = c.measureText(label).width;
+      txt(label, x, y2, f + "px " + BODYF);
+      dots(x + lw + 6, x2, y2 + 11);
+      if (val) txt(val, x + lw + 12, y2 - 1, f + "px " + BODYF);
+    };
+    const yr = String(S.year || "");
+    const GREY = "#ececec";
+    const LX = 40, LW = 820, top = 70, bot = 1205;
+    field("\u179F\u17B7\u179F\u17D2\u179F\u1788\u17D2\u1798\u17C4\u17C7\u17D6", d.st.name, LX + 4, LX + 360, 42, 23);
+    field("\u1790\u17D2\u1793\u17B6\u1780\u17CB\u1791\u17B8\u17D6", S.className, LX + 372, LX + 510, 42, 23);
+    field("\u1786\u17D2\u1793\u17B6\u17C6\u179F\u17B7\u1780\u17D2\u179F\u17B6\u17D6", yr, LX + 522, LX + LW - 6, 42, 23);
+    const lc = [236, 72, 72, 72, 72, 72, 72, 152];
+    const lx = [LX];
+    lc.forEach((w, i) => lx.push(lx[i] + w));
+    const n = d.rows.length, titleH = 44, hA = 56, hB = 50, hR = 44;
+    const rh = Math.min(62, (bot - top - titleH - hA - hB - hR) / (n + 4));
+    let y = top;
+    cell(LX, y, LW, titleH, "\u1780-\u179B\u1791\u17D2\u1792\u1795\u179B\u1793\u17C3\u1780\u17B6\u179A\u179F\u17B7\u1780\u17D2\u179F\u17B6", { bold: 1, fs: 26 });
+    y += titleH;
+    cell(lx[0], y, lc[0], hA + hB, "\u1798\u17BB\u1781\u179C\u17B7\u1787\u17D2\u1787\u17B6", { fs: 26 });
+    [["\u1786\u1798\u17B6\u179F\u1791\u17B8\u17E1", 1], ["\u1786\u1798\u17B6\u179F\u1791\u17B8\u17E2", 3], ["\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1786\u17D2\u1793\u17B6\u17C6", 5]].forEach(([t, k]) => cell(lx[k], y, lc[k] + lc[k + 1], hA, t, { fs: 26 }));
+    cell(lx[7], y, lc[7], hA + hB, "", {});
+    fit("\u1798\u17BC\u179B\u179C\u17B7\u1785\u17B6\u179A\u17A0\u178F\u17D2\u1790\u179B\u17C1\u1781\u17B6", lx[7], y + hA / 2 + 4, lc[7], 20, "c");
+    fit("\u1793\u17B7\u1784\u1788\u17D2\u1798\u17C4\u17C7\u1782\u17D2\u179A\u17BC", lx[7], y + hA + hB / 2 - 2, lc[7], 20, "c");
+    y += hA;
+    for (let k = 1; k < 7; k += 2) {
+      cell(lx[k], y, lc[k], hB, "\u1796\u17B7\u1793\u17D2\u1791\u17BB", { fs: 22 });
+      cell(lx[k + 1], y, lc[k + 1], hB, "\u1785\u17C6. \u1790\u17D2\u1793\u17B6\u1780\u17CB", { fs: 20 });
+    }
+    y += hB;
+    d.rows.forEach((r) => {
+      cell(lx[0], y, lc[0], rh, r.name, { al: "left", bold: 1, fs: 24 });
+      [r.a, r.b, r.y].forEach((p, i) => {
+        cell(lx[1 + i * 2], y, lc[1], rh, p[0], { bold: 1 });
+        cell(lx[2 + i * 2], y, lc[2], rh, p[1], { bold: 1 });
+      });
+      cell(lx[7], y, lc[7], rh, r.teacher, { fs: 22 });
+      y += rh;
+    });
+    cell(LX, y, LW, hR, "\u179B\u1791\u17D2\u1792\u1795\u179B", { bold: 1, fs: 26 });
+    y += hR;
+    const res = [["\u1796\u17B7\u1793\u17D2\u1791\u17BB\u179F\u179A\u17BB\u1794\u1794\u17D2\u179A\u17A1\u1784\u1786\u1798\u17B6\u179F", d.sum[0]], ["\u1798\u1792\u17D2\u1799\u1798\u1797\u17B6\u1782\u1796\u17B7\u1793\u17D2\u1791\u17BB\u1794\u17D2\u179A\u17A1\u1784\u1786\u1798\u17B6\u179F", d.sum[1]], ["\u1798\u1792\u17D2\u1799\u1798\u1797\u17B6\u1782\u1796\u17B7\u1793\u17D2\u1791\u17BB\u1781\u17C2\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1786\u1798\u17B6\u179F", d.sum[2]]];
+    const rest = (lab, v1, v2, vy, rk, teacherTxt) => {
+      cell(lx[0], y, lc[0], rh, lab, { al: "left", fs: 21, bold: 1 });
+      [[v1, rk && rk[0]], [v2, rk && rk[1]], [vy, rk && rk[2]]].forEach((p, i) => {
+        cell(lx[1 + i * 2], y, lc[1], rh, p[0], { bold: 1 });
+        cell(lx[2 + i * 2], y, lc[2], rh, p[1] || "", { bold: 1 });
+      });
+      cell(lx[7], y, lc[7], rh, teacherTxt || "", { fs: 22 });
+      y += rh;
+    };
+    res.forEach(([lab, r]) => rest(lab, r[1], r[2], r[3]));
+    rest("\u1798\u1792\u17D2\u1799\u1798\u1797\u17B6\u1782\u1796\u17B7\u1793\u17D2\u1791\u17BB\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1786\u1798\u17B6\u179F", d.last.a[0], d.last.b[0], d.last.y[0], [d.last.a[1], d.last.b[1], d.last.y[1]], "");
+    const RX = 905, RW = 810, rbot = 1205;
+    const cw = [270, 180, 180, 180];
+    const rx = [RX];
+    cw.forEach((w, i) => rx.push(rx[i] + w));
+    field("\u179F\u17B6\u179B\u17B6\u17D6", S.school, RX + 5, RX + 400, 42, 23);
+    field("\u179F\u17B7\u179F\u17D2\u179F\u179F\u179A\u17BB\u1794\u17D6", d.cls.n ? String(d.cls.n) : "", RX + 410, RX + 560, 42, 23);
+    txt("\u1793\u17B6\u1780\u17CB", RX + 565, 42, "23px " + BODYF);
+    field("\u179F\u17D2\u179A\u17B8\u17D6", d.cls.f ? String(d.cls.f) : "", RX + 625, RX + 725, 42, 23);
+    txt("\u1793\u17B6\u1780\u17CB", RX + 730, 42, "23px " + BODYF);
+    let ry = top;
+    const eh = 54, th = 44;
+    const sect = (title, head, rows, lead) => {
+      cell(RX, ry, RW, th, title, { bold: 1, fs: 26 });
+      ry += th;
+      cell(rx[0], ry, cw[0], eh, head[0], { fs: 24 });
+      for (let i = 1; i < 4; i++) cell(rx[i], ry, cw[i], eh, head[i], { fs: 24 });
+      ry += eh;
+      rows.forEach((r) => {
+        cell(rx[0], ry, cw[0], eh, r[0], { al: "left", fs: 23 });
+        for (let i = 1; i < 4; i++) cell(rx[i], ry, cw[i], eh, r[i] === void 0 ? "" : r[i], { bold: 1 });
+        ry += eh;
+      });
+    };
+    const a1 = d.abs2.S1, a2 = d.abs2.S2, tot = d.abs;
+    sect("\u1781.\u1785\u17C6\u1793\u17BD\u1793\u17A2\u179C\u178F\u17D2\u178F\u1798\u17B6\u1793\u1780\u17D2\u1793\u17BB\u1784\u1786\u17D2\u1793\u17B6\u17C6\u179F\u17B7\u1780\u17D2\u179F\u17B6", ["\u17A2\u179C\u178F\u17D2\u178F\u1798\u17B6\u1793", "\u1786\u1798\u17B6\u179F\u1791\u17B8\u17E1", "\u1786\u1798\u17B6\u179F\u1791\u17B8\u17E2", "\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1786\u17D2\u1793\u17B6\u17C6"], [["\u1798\u17B6\u1793\u1785\u17D2\u1794\u17B6\u1794\u17CB", a1[0] || "", a2[0] || "", tot[0] || ""], ["\u17A5\u178F\u1785\u17D2\u1794\u17B6\u1794\u17CB", a1[1] || "", a2[1] || "", tot[1] || ""]]);
+    sect("\u1782.\u1780\u17B6\u179A\u179C\u17B6\u1799\u178F\u1798\u17D2\u179B\u17C3", ["\u1795\u17D2\u1793\u17C2\u1780\u1791\u17B8\u17E4", "\u1786\u1798\u17B6\u179F\u1791\u17B8\u17E1", "\u1786\u1798\u17B6\u179F\u1791\u17B8\u17E2", "\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1786\u17D2\u1793\u17B6\u17C6"], [["\u17E1-\u1780\u17B6\u179A\u179F\u17B7\u1780\u17D2\u179F\u17B6"], ["\u17E2-\u179F\u17B8\u179B\u1792\u1798\u17CC\u179A\u179F\u17CB\u1793\u17C5"], ["\u17E3-\u1796\u179B\u1780\u1798\u17D2\u1798-\u1794\u1784\u17D2\u1780\u1794\u1784\u17D2\u1780\u17BE\u1793\u1795\u179B"], ["\u17E4-\u179F\u17BB\u1781\u1797\u17B6\u1796-\u17A2\u1793\u17B6\u1798\u17D0\u1799"]]);
+    sect("\u1783.\u1780\u17B6\u179A\u179F\u179A\u179F\u17BE\u179A", ["\u1794\u17B6\u1793\u1791\u1791\u17BD\u179B\u1780\u17B6\u179A\u179F\u179A\u179F\u17BE\u179A", "\u1786\u1798\u17B6\u179F\u1791\u17B8\u17E1", "\u1786\u1798\u17B6\u179F\u1791\u17B8\u17E2", "\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1786\u17D2\u1793\u17B6\u17C6"], [["\u1794\u178E\u17D2\u178E\u179F\u179A\u179F\u17BE\u179A\u1785\u17C6\u1793\u17BD\u1793"], ["\u179B\u17B7\u1781\u17B7\u178F\u179F\u179A\u179F\u17BE\u179A\u1785\u17C6\u1793\u17BD\u1793"], ["\u179F\u1780\u17D2\u1781\u17B8\u1794\u178E\u17D2\u178E\u179B\u17BE\u1780\u1791\u17B9\u1780\u1785\u17B7\u178F\u17D2\u178F"]]);
+    const exH = 104;
+    c.strokeRect(RX, ry, RW, exH);
+    field("\u1784.\u1780\u17B6\u179A\u1794\u17D2\u179A\u17A1\u1784 \u179F.\u1798", "", RX + 8, RX + 290, ry + 30, 22);
+    txt("\u1787\u17B6\u1794\u17CB", RX + 298, ry + 30, "22px " + BODYF);
+    txt("\u1792\u17D2\u179B\u17B6\u1780\u17CB", RX + 365, ry + 30, "22px " + BODYF);
+    field("\u179F\u1798\u17D0\u1799\u1794\u17D2\u179A\u17A1\u1784\u17D6 \u1790\u17D2\u1784\u17C3\u1791\u17B8", "", RX + 450, RX + 590, ry + 30, 21);
+    field("\u1781\u17C2", "", RX + 596, RX + 680, ry + 30, 21);
+    field("\u17E2\u17E0", "", RX + 686, RX + RW - 6, ry + 30, 21);
+    field("\u1798\u178E\u17D2\u178C\u179B\u1794\u17D2\u179A\u17A1\u1784", "", RX + 8, RX + 300, ry + 76, 22);
+    field("\u1794\u1793\u17D2\u1791\u1794\u17CB", "", RX + 310, RX + 450, ry + 76, 22);
+    field("\u179B\u17C1\u1781\u1782\u17D2\u1782", "", RX + 460, RX + 620, ry + 76, 22);
+    field("\u1793\u17B7\u1791\u17D2\u1791\u17C1\u179F", "", RX + 630, RX + RW - 6, ry + 76, 22);
+    ry += exH;
+    const ch = rbot - ry;
+    c.strokeRect(RX, ry, RW, ch);
+    const u = "\u1785.\u1798\u17BC\u179B\u179C\u17B7\u1785\u17B6\u179A";
+    txt(u, RX + RW / 2, ry + 36, "bold 26px " + BODYF, "center");
+    c.font = "bold 26px " + BODYF;
+    const uw = c.measureText(u).width;
+    c.beginPath();
+    c.moveTo(RX + RW / 2 - uw / 2, ry + 52);
+    c.lineTo(RX + RW / 2 + uw / 2, ry + 52);
+    c.stroke();
+    const mid = RX + 440;
+    c.beginPath();
+    c.moveTo(mid, ry + 74);
+    c.lineTo(mid, ry + ch - 20);
+    c.stroke();
+    txt("\u1794\u17B6\u1793\u1783\u17BE\u1789 \u1793\u17B7\u1784\u17AF\u1780\u1797\u17B6\u1796", RX + 215, ry + 120, "24px " + BODYF, "center");
+    txt("\u1790\u17D2\u1784\u17C3\u1791\u17B8.........\u1781\u17C2..........\u1786\u17D2\u1793\u17B6\u17C6\u17E2\u17E0.....", RX + 215, ry + 175, "21px " + BODYF, "center");
+    txt(info.titleP || "\u1793\u17B6\u1799\u1780", RX + 215, ry + 220, "24px " + BODYF, "center");
+    if (info.nameP) txt(info.nameP, RX + 215, ry + 272, "bold 24px " + BODYF, "center");
+    field("-\u179F\u17B8\u179B\u1792\u1798\u17CC\u179A\u179F\u17CB\u1793\u17C5", "", mid + 14, RX + RW - 12, ry + 92, 22);
+    field("-\u178F\u17D2\u179A\u17BC\u179C\u1794\u17B6\u1793", "", mid + 14, RX + RW - 12, ry + 142, 22);
+    txt("\u1790\u17D2\u1784\u17C3\u1791\u17B8.........\u1781\u17C2..........\u1786\u17D2\u1793\u17B6\u17C6\u17E2\u17E0.....", mid + 185, ry + 175, "21px " + BODYF, "center");
+    txt("\u1782\u17D2\u179A\u17BC\u1791\u1791\u17BD\u179B\u1794\u1793\u17D2\u1791\u17BB\u1780\u1790\u17D2\u1793\u17B6\u1780\u17CB", mid + 185, ry + 220, "24px " + BODYF, "center");
+    if (info.nameT) txt(info.nameT, mid + 185, ry + 272, "bold 24px " + BODYF, "center");
+    return cv;
+  }
   async function renderBook(spec, S) {
     await loadFonts();
     const info = signInfo(S), items = spec.book.items;
     const W = 1754, H = 1240, M = 28, LW = 800, RX = M + LW + 30, RW = W - M - RX;
     const out = [];
+    if (spec.book.mode !== "info") return { canvases: items.map((d) => drawSpread(d, S, info, W, H)), orient: "landscape", W, H, fs: 24 };
     for (const d of items) {
       const photo = await loadImg(d.photo);
       const cv = document.createElement("canvas");
@@ -3238,10 +3403,12 @@
     }), !(S.cleaning[g] || []).length ? /* @__PURE__ */ h("span", { className: "hint" }, "\u1798\u17B7\u1793\u1791\u17B6\u1793\u17CB\u1798\u17B6\u1793\u179F\u1798\u17B6\u1787\u17B7\u1780") : null)))), /* @__PURE__ */ h("div", { className: "tbl-wrap card", style: { maxHeight: 520, overflow: "auto" } }, /* @__PURE__ */ h("table", { className: "tbl" }, /* @__PURE__ */ h("thead", null, /* @__PURE__ */ h("tr", null, /* @__PURE__ */ h("th", null, "\u179B.\u179A"), /* @__PURE__ */ h("th", { className: "l" }, "\u1788\u17D2\u1798\u17C4\u17C7"), /* @__PURE__ */ h("th", null, "\u1780\u17D2\u179A\u17BB\u1798"))), /* @__PURE__ */ h("tbody", null, active.map((s, i) => /* @__PURE__ */ h("tr", { key: s.id }, /* @__PURE__ */ h("td", null, i + 1), /* @__PURE__ */ h("td", { className: "l nw" }, s.name), /* @__PURE__ */ h("td", null, /* @__PURE__ */ h("select", { className: "select", style: { width: 90 }, value: groupOf(s.id), onChange: (e) => assign(s.id, +e.target.value), "aria-label": "\u1780\u17D2\u179A\u17BB\u1798\u179A\u1794\u179F\u17CB " + s.name }, /* @__PURE__ */ h("option", { value: 0 }, "\u2013"), [1, 2, 3, 4, 5, 6].map((g) => /* @__PURE__ */ h("option", { key: g, value: g }, g)))))))))));
   }
   const trimNum = (x, d = 2) => x === null || x === void 0 || x === "" || isNaN(x) ? "" : String(Number(Number(x).toFixed(d)));
-  function absTotals(D, S, sid) {
+  function absTotals(D, S, sid, months) {
     let p = 0, a = 0;
     Object.keys(D.att || {}).forEach((k) => {
-      const m = +k, doc = D.att[m];
+      const m = +k;
+      if (months && !months.includes(m)) return;
+      const doc = D.att[m];
       if (!doc || !doc.marks || !doc.marks[sid]) return;
       const year = calYear(S, m), nd = daysIn(year, m), row = doc.marks[sid];
       for (let d = 1; d <= nd; d++) {
@@ -3274,7 +3441,7 @@
       const rows = E.subs.map((sb, i) => {
         const v1 = E.subjVal("S1", id, sb.id), v2 = E.subjVal("S2", id, sb.id), vy = E.subjAnnual(id, sb.id);
         const gk = E.subjGrade(vy, sb);
-        return { no: i + 1, name: sb.name, a: [trimNum(v1), v1 === null ? "" : rk[sb.id][1].get(id) || ""], b: [trimNum(v2), v2 === null ? "" : rk[sb.id][2].get(id) || ""], y: [vy === null ? "" : fx(vy, 2), vy === null ? "" : rk[sb.id].y.get(id) || ""], remark: gk ? E.gradeText(gk, "word") : "" };
+        return { no: i + 1, name: sb.name, teacher: sb.teacher || "", a: [trimNum(v1), v1 === null ? "" : rk[sb.id][1].get(id) || ""], b: [trimNum(v2), v2 === null ? "" : rk[sb.id][2].get(id) || ""], y: [vy === null ? "" : fx(vy, 2), vy === null ? "" : rk[sb.id].y.get(id) || ""], remark: gk ? E.gradeText(gk, "word") : "" };
       });
       const t1 = r1 && r1.n > 0 ? r1.total : null, t2 = r2x && r2x.n > 0 ? r2x.total : null;
       const comb = (a, b) => {
@@ -3291,7 +3458,9 @@
       ];
       const last = { label: "\u1798.\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1786\u17D2\u1793\u17B6\u17C6", a: [trimNum(avg1), avg1 ? r1.rank : ""], b: [trimNum(avg2), avg2 ? r2x.rank : ""], y: [trimNum(avgY), avgY ? ry.rank : ""], remark: avgY ? E.gradeText(ry.grade, "word") : "" };
       const [ap, aa] = absTotals(D, S, id);
-      return { st, photo: D.photos[id] || "", addr: addrOf(st, S), rows, sum, last, abs: [ap, aa] };
+      const allM = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], m1 = S.semMonths && S.semMonths.S1 || [], m2 = S.semMonths && S.semMonths.S2 || allM.filter((m) => !m1.includes(m));
+      const act = D.students.filter((x) => x.status !== "left");
+      return { st, photo: D.photos[id] || "", addr: addrOf(st, S), rows, sum, last, abs: [ap, aa], abs2: { S1: absTotals(D, S, id, m1), S2: absTotals(D, S, id, m2) }, cls: { n: act.length, f: act.filter((x) => isFemale(x)).length } };
     };
   }
   function BookPage() {
@@ -3308,10 +3477,25 @@
       const s = x.students.find((q) => q.id === st.id);
       if (s) s[k] = v;
     });
-    const bookSpec = (all) => ({ file: all ? "report-books-all" : "report-book-" + st.id, title: "\u179F\u17C0\u179C\u1797\u17C5\u179F\u17B7\u1780\u17D2\u1781\u17B6\u1782\u17B6\u179A\u17B7\u1780", book: { items: (all ? studs : [st]).map((s) => build(s)) }, imgs: {} });
+    const bookSpec = (all, mode) => ({ file: (all ? "report-books-all" : "report-book-" + st.id) + (mode === "info" ? "-info" : ""), title: "\u179F\u17C0\u179C\u1797\u17C5\u179F\u17B7\u1780\u17D2\u1781\u17B6\u1782\u17B6\u179A\u17B7\u1780", book: { mode: mode || "spread", items: (all ? studs : [st]).map((s) => build(s)) }, imgs: {} });
+    const [tdlg, setTdlg] = useState(false);
     const Box = ({ k, v, w }) => /* @__PURE__ */ h("input", { className: "bk-in", style: w ? { width: w } : null, value: v || "", onChange: (e) => upd(k)(e.target.value), "aria-label": k });
     const cell = (v, red) => /* @__PURE__ */ h("td", { className: red ? "rd" : "" }, v);
-    return /* @__PURE__ */ h("div", null, /* @__PURE__ */ h(PageHead, { title: "\u179F\u17C0\u179C\u1797\u17C5\u179F\u17B7\u1780\u17D2\u1781\u17B6\u1782\u17B6\u179A\u17B7\u1780", sub: "\u1791\u17B7\u1793\u17D2\u1793\u1793\u17D0\u1799\u179A\u178F\u17CB\u178F\u17B6\u1798\u1796\u17B7\u1793\u17D2\u1791\u17BB\u1786\u1798\u17B6\u179F\u17E1 \u1793\u17B7\u1784\u1786\u1798\u17B6\u179F\u17E2 \u178A\u17C4\u1799\u179F\u17D2\u179C\u17D0\u1799\u1794\u17D2\u179A\u179C\u178F\u17D2\u178F\u17B7 \xB7 \u1796\u17D0\u178F\u17CC\u1798\u17B6\u1793\u1795\u17D2\u1791\u17B6\u179B\u17CB\u1781\u17D2\u179B\u17BD\u1793\u17A2\u17B6\u1785\u1780\u17C2\u1794\u17B6\u1793\u178F\u17D2\u179A\u1784\u17CB\u1793\u17C1\u17C7" }, /* @__PURE__ */ h("button", { className: "btn", onClick: () => setPdf(bookSpec(false)) }, /* @__PURE__ */ h(Icon, { n: "Printer", size: 16 }), "\u1794\u17C4\u17C7\u1796\u17BB\u1798\u17D2\u1796 / PDF (\u179F\u17B7\u179F\u17D2\u179F\u1793\u17C1\u17C7)"), /* @__PURE__ */ h("button", { className: "btn btn-primary", onClick: () => setPdf(bookSpec(true)) }, /* @__PURE__ */ h(Icon, { n: "Printer", size: 16 }), "PDF \u179F\u17B7\u179F\u17D2\u179F\u1791\u17B6\u17C6\u1784\u17A2\u179F\u17CB (", studs.length, ")")), /* @__PURE__ */ h("div", { className: "toolbar" }, /* @__PURE__ */ h("button", { className: "btn btn-icon", disabled: idx <= 0, onClick: () => setSid(studs[idx - 1].id), "aria-label": "\u1798\u17BB\u1793" }, /* @__PURE__ */ h(Icon, { n: "ChevronLeft", size: 18 })), /* @__PURE__ */ h("select", { className: "select grow", value: st.id, onChange: (e) => setSid(e.target.value), "aria-label": "\u1787\u17D2\u179A\u17BE\u179F\u179F\u17B7\u179F\u17D2\u179F" }, studs.map((s, i) => /* @__PURE__ */ h("option", { key: s.id, value: s.id }, i + 1, ". ", s.id, " \xB7 ", s.name))), /* @__PURE__ */ h("button", { className: "btn btn-icon", disabled: idx >= studs.length - 1, onClick: () => setSid(studs[idx + 1].id), "aria-label": "\u1794\u1793\u17D2\u1791\u17B6\u1794\u17CB" }, /* @__PURE__ */ h(Icon, { n: "ChevronRight", size: 18 }))), /* @__PURE__ */ h("div", { className: "bk" }, /* @__PURE__ */ h("div", { className: "bk-left" }, /* @__PURE__ */ h("div", { className: "bk-head" }, /* @__PURE__ */ h("div", { className: "muol" }, "\u1796\u17D2\u179A\u17C7\u179A\u17B6\u1787\u17B6\u178E\u17B6\u1785\u1780\u17D2\u179A\u1780\u1798\u17D2\u1796\u17BB\u1787\u17B6"), /* @__PURE__ */ h("div", { className: "muol" }, "\u1787\u17B6\u178F\u17B7 \u179F\u17B6\u179F\u1793\u17B6 \u1796\u17D2\u179A\u17C7\u1798\u17A0\u17B6\u1780\u17D2\u179F\u178F\u17D2\u179A")), /* @__PURE__ */ h("div", { className: "bk-photo" }, d.photo ? /* @__PURE__ */ h("img", { src: d.photo, alt: "" }) : /* @__PURE__ */ h("span", null, "\u179A\u17BC\u1794\u1790\u178F")), /* @__PURE__ */ h("div", { className: "bk-row" }, /* @__PURE__ */ h("b", null, "\u1782\u17C4\u178F\u17D2\u178F\u1793\u17B6\u1798 \u1793\u17B7\u1784\u1793\u17B6\u1798"), /* @__PURE__ */ h("span", { className: "bk-v" }, st.name), /* @__PURE__ */ h("b", null, "\u1797\u17C1\u1791"), /* @__PURE__ */ h("span", { className: "bk-v" }, st.sex)), /* @__PURE__ */ h("div", { className: "bk-row" }, /* @__PURE__ */ h("b", null, "\u1790\u17D2\u1784\u17C3\u1781\u17C2\u1786\u17D2\u1793\u17B6\u17C6\u1780\u17C6\u178E\u17BE\u178F"), /* @__PURE__ */ h("span", { className: "bk-v" }, st.dob)), /* @__PURE__ */ h("div", { className: "bk-two" }, /* @__PURE__ */ h("div", null, /* @__PURE__ */ h("div", { className: "bk-h" }, "\u1791\u17B8\u1780\u1793\u17D2\u179B\u17C2\u1784\u1780\u17C6\u178E\u17BE\u178F"), [["\u1797\u17BC\u1798\u17B7", "bV"], ["\u1783\u17BB\u17C6/\u179F\u1784\u17D2\u1780\u17B6\u178F\u17CB", "bC"], ["\u179F\u17D2\u179A\u17BB\u1780/\u1781\u178E\u17D2\u178C", "bD"], ["\u1781\u17C1\u178F\u17D2\u178F/\u1780\u17D2\u179A\u17BB\u1784", "bP"]].map(([l, k]) => /* @__PURE__ */ h("div", { className: "bk-row", key: k }, /* @__PURE__ */ h("b", null, l), /* @__PURE__ */ h(Box, { k, v: a[k] })))), /* @__PURE__ */ h("div", null, /* @__PURE__ */ h("div", { className: "bk-h" }, "\u1791\u17B8\u179B\u17C6\u1793\u17C5\u1794\u1785\u17D2\u1785\u17BB\u1794\u17D2\u1794\u1793\u17D2\u1793"), [["\u1797\u17BC\u1798\u17B7", "rV"], ["\u1783\u17BB\u17C6/\u179F\u1784\u17D2\u1780\u17B6\u178F\u17CB", "rC"], ["\u179F\u17D2\u179A\u17BB\u1780/\u1781\u178E\u17D2\u178C", "rD"], ["\u1781\u17C1\u178F\u17D2\u178F/\u1780\u17D2\u179A\u17BB\u1784", "rP"]].map(([l, k]) => /* @__PURE__ */ h("div", { className: "bk-row", key: k }, /* @__PURE__ */ h("b", null, l), /* @__PURE__ */ h(Box, { k, v: a[k] }))))), /* @__PURE__ */ h("div", { className: "bk-two" }, /* @__PURE__ */ h("div", { className: "bk-row" }, /* @__PURE__ */ h("b", null, "\u1788\u17D2\u1798\u17C4\u17C7\u17AA\u1796\u17BB\u1780"), /* @__PURE__ */ h(Box, { k: "fa", v: a.fa })), /* @__PURE__ */ h("div", { className: "bk-row" }, /* @__PURE__ */ h("b", null, "\u1798\u17BB\u1781\u179A\u1794\u179A"), /* @__PURE__ */ h(Box, { k: "faJ", v: a.faJ }))), /* @__PURE__ */ h("div", { className: "bk-two" }, /* @__PURE__ */ h("div", { className: "bk-row" }, /* @__PURE__ */ h("b", null, "\u1788\u17D2\u1798\u17C4\u17C7\u1798\u17D2\u178A\u17B6\u1799"), /* @__PURE__ */ h(Box, { k: "mo", v: a.mo })), /* @__PURE__ */ h("div", { className: "bk-row" }, /* @__PURE__ */ h("b", null, "\u1798\u17BB\u1781\u179A\u1794\u179A"), /* @__PURE__ */ h(Box, { k: "moJ", v: a.moJ }))), /* @__PURE__ */ h("div", { className: "bk-row" }, /* @__PURE__ */ h("b", null, "\u179B\u17C1\u1781\u1791\u17BC\u179A\u179F\u17D0\u1796\u17D2\u1791"), /* @__PURE__ */ h(Box, { k: "phone", v: st.phone })), /* @__PURE__ */ h("div", { className: "bk-row" }, /* @__PURE__ */ h("b", null, "\u17A2\u179C\u178F\u17D2\u178F\u1798\u17B6\u1793\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1786\u17D2\u1793\u17B6\u17C6"), /* @__PURE__ */ h("span", { className: "bk-abs" }, /* @__PURE__ */ h("i", null, "\u1798\u17B6\u1793\u1785\u17D2\u1794\u17B6\u1794\u17CB"), /* @__PURE__ */ h("span", { className: "bk-v" }, d.abs[0])), /* @__PURE__ */ h("span", { className: "bk-abs" }, /* @__PURE__ */ h("i", null, "\u17A2\u178F\u17CB\u1785\u17D2\u1794\u17B6\u1794\u17CB"), /* @__PURE__ */ h("span", { className: "bk-v" }, d.abs[1])))), /* @__PURE__ */ h("div", { className: "bk-right" }, /* @__PURE__ */ h("table", { className: "bkt" }, /* @__PURE__ */ h("thead", null, /* @__PURE__ */ h("tr", null, /* @__PURE__ */ h("th", { colSpan: 9, className: "bkt-title muol" }, "\u179B\u1791\u17D2\u1792\u1795\u179B\u1793\u17C3\u1780\u17B6\u179A\u179F\u17B7\u1780\u17D2\u179F\u17B6\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1786\u17D2\u1793\u17B6\u17C6")), /* @__PURE__ */ h("tr", null, /* @__PURE__ */ h("th", { rowSpan: 2 }, "\u179B.\u179A"), /* @__PURE__ */ h("th", { rowSpan: 2 }, "\u1798\u17BB\u1781\u179C\u17B7\u1787\u17D2\u1787\u17B6"), /* @__PURE__ */ h("th", { colSpan: 2 }, "\u1786\u1798\u17B6\u179F\u17E1"), /* @__PURE__ */ h("th", { colSpan: 2 }, "\u1786\u1798\u17B6\u179F\u17E2"), /* @__PURE__ */ h("th", { colSpan: 2 }, "\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1786\u17D2\u1793\u17B6\u17C6"), /* @__PURE__ */ h("th", { rowSpan: 2 }, "\u1798\u17BC\u179B\u179C\u17B7\u1785\u17B6\u179A")), /* @__PURE__ */ h("tr", { className: "sub" }, /* @__PURE__ */ h("th", null, "\u1796\u17B7\u1793\u17D2\u1791\u17BB"), /* @__PURE__ */ h("th", null, "\u1785\u17C6.\u1790\u17D2\u1793\u17B6\u1780\u17CB"), /* @__PURE__ */ h("th", null, "\u1796\u17B7\u1793\u17D2\u1791\u17BB"), /* @__PURE__ */ h("th", null, "\u1785\u17C6.\u1790\u17D2\u1793\u17B6\u1780\u17CB"), /* @__PURE__ */ h("th", null, "\u1796\u17B7\u1793\u17D2\u1791\u17BB"), /* @__PURE__ */ h("th", null, "\u1785\u17C6.\u1790\u17D2\u1793\u17B6\u1780\u17CB"))), /* @__PURE__ */ h("tbody", null, d.rows.map((r) => /* @__PURE__ */ h("tr", { key: r.no }, /* @__PURE__ */ h("td", null, kd(r.no)), /* @__PURE__ */ h("td", { className: "l" }, r.name), cell(r.a[0]), cell(r.a[1], 1), cell(r.b[0]), cell(r.b[1], 1), cell(r.y[0]), cell(r.y[1], 1), /* @__PURE__ */ h("td", { className: "l" }, r.remark))), d.sum.map((r) => /* @__PURE__ */ h("tr", { key: r[0], className: "tot" }, /* @__PURE__ */ h("td", { colSpan: 2, className: "c" }, r[0]), cell(r[1]), /* @__PURE__ */ h("td", null), cell(r[2]), /* @__PURE__ */ h("td", null), cell(r[3]), /* @__PURE__ */ h("td", null), /* @__PURE__ */ h("td", null))), /* @__PURE__ */ h("tr", { className: "tot" }, /* @__PURE__ */ h("td", { colSpan: 2, className: "c" }, d.last.label), cell(d.last.a[0]), cell(d.last.a[1], 1), cell(d.last.b[0]), cell(d.last.b[1], 1), cell(d.last.y[0]), cell(d.last.y[1], 1), /* @__PURE__ */ h("td", { className: "l" }, d.last.remark)))), /* @__PURE__ */ h("div", { className: "bk-date" }, info.lunar))), /* @__PURE__ */ h("p", { className: "hint", style: { marginTop: 8 } }, "\u17A2\u179C\u178F\u17D2\u178F\u1798\u17B6\u1793\u1782\u17B7\u178F\u1796\u17B8\u1791\u17C6\u1796\u17D0\u179A \xAB\u17A2\u179C\u178F\u17D2\u178F\u1798\u17B6\u1793\xBB\u17D4 \u1798\u17BC\u179B\u179C\u17B7\u1785\u17B6\u179A = \u1793\u17B7\u1791\u17D2\u1791\u17C1\u179F\u1787\u17B6\u1796\u17B6\u1780\u17D2\u1799\u178F\u17B6\u1798\u1796\u17B7\u1793\u17D2\u1791\u17BB\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1786\u17D2\u1793\u17B6\u17C6\u1793\u17C3\u1798\u17BB\u1781\u179C\u17B7\u1787\u17D2\u1787\u17B6\u1793\u17B8\u1798\u17BD\u1799\u17D7\u17D4 \u1788\u17D2\u1798\u17C4\u17C7 \u1797\u17C1\u1791 \u1790\u17D2\u1784\u17C3\u1780\u17C6\u178E\u17BE\u178F \u1780\u17C2\u1794\u17B6\u1793\u1780\u17D2\u1793\u17BB\u1784\u1794\u1789\u17D2\u1787\u17B8\u179F\u17B7\u179F\u17D2\u179F\u17D4"), pdf ? /* @__PURE__ */ h(PdfDialog, { spec: pdf, onClose: () => setPdf(null) }) : null);
+    return /* @__PURE__ */ h("div", null, /* @__PURE__ */ h(PageHead, { title: "\u179F\u17C0\u179C\u1797\u17C5\u179F\u17B7\u1780\u17D2\u1781\u17B6\u1782\u17B6\u179A\u17B7\u1780", sub: "\u1791\u17B7\u1793\u17D2\u1793\u1793\u17D0\u1799\u179A\u178F\u17CB\u178F\u17B6\u1798\u1796\u17B7\u1793\u17D2\u1791\u17BB\u1786\u1798\u17B6\u179F\u17E1 \u1793\u17B7\u1784\u1786\u1798\u17B6\u179F\u17E2 \u178A\u17C4\u1799\u179F\u17D2\u179C\u17D0\u1799\u1794\u17D2\u179A\u179C\u178F\u17D2\u178F\u17B7 \xB7 \u1796\u17D0\u178F\u17CC\u1798\u17B6\u1793\u1795\u17D2\u1791\u17B6\u179B\u17CB\u1781\u17D2\u179B\u17BD\u1793\u17A2\u17B6\u1785\u1780\u17C2\u1794\u17B6\u1793\u178F\u17D2\u179A\u1784\u17CB\u1793\u17C1\u17C7" }, /* @__PURE__ */ h("button", { className: "btn", onClick: () => setPdf(bookSpec(false)) }, /* @__PURE__ */ h(Icon, { n: "Printer", size: 16 }), "\u1794\u17C4\u17C7\u1796\u17BB\u1798\u17D2\u1796 / PDF (\u179F\u17B7\u179F\u17D2\u179F\u1793\u17C1\u17C7)"), /* @__PURE__ */ h("button", { className: "btn", onClick: () => setTdlg(true) }, /* @__PURE__ */ h(Icon, { n: "UserPen", size: 16 }), "\u1788\u17D2\u1798\u17C4\u17C7\u1782\u17D2\u179A\u17BC\u178F\u17B6\u1798\u1798\u17BB\u1781\u179C\u17B7\u1787\u17D2\u1787\u17B6"), /* @__PURE__ */ h("button", { className: "btn", onClick: () => setPdf(bookSpec(false, "info")) }, /* @__PURE__ */ h(Icon, { n: "Printer", size: 16 }), "\u1791\u17C6\u1796\u17D0\u179A\u1796\u17D0\u178F\u17CC\u1798\u17B6\u1793\u179F\u17B7\u179F\u17D2\u179F"), /* @__PURE__ */ h("button", { className: "btn btn-primary", onClick: () => setPdf(bookSpec(true)) }, /* @__PURE__ */ h(Icon, { n: "Printer", size: 16 }), "PDF \u179F\u17B7\u179F\u17D2\u179F\u1791\u17B6\u17C6\u1784\u17A2\u179F\u17CB (", studs.length, ")")), /* @__PURE__ */ h("div", { className: "toolbar" }, /* @__PURE__ */ h("button", { className: "btn btn-icon", disabled: idx <= 0, onClick: () => setSid(studs[idx - 1].id), "aria-label": "\u1798\u17BB\u1793" }, /* @__PURE__ */ h(Icon, { n: "ChevronLeft", size: 18 })), /* @__PURE__ */ h("select", { className: "select grow", value: st.id, onChange: (e) => setSid(e.target.value), "aria-label": "\u1787\u17D2\u179A\u17BE\u179F\u179F\u17B7\u179F\u17D2\u179F" }, studs.map((s, i) => /* @__PURE__ */ h("option", { key: s.id, value: s.id }, i + 1, ". ", s.id, " \xB7 ", s.name))), /* @__PURE__ */ h("button", { className: "btn btn-icon", disabled: idx >= studs.length - 1, onClick: () => setSid(studs[idx + 1].id), "aria-label": "\u1794\u1793\u17D2\u1791\u17B6\u1794\u17CB" }, /* @__PURE__ */ h(Icon, { n: "ChevronRight", size: 18 }))), /* @__PURE__ */ h("div", { className: "bk" }, /* @__PURE__ */ h("div", { className: "bk-left" }, /* @__PURE__ */ h("div", { className: "bk-head" }, /* @__PURE__ */ h("div", { className: "muol" }, "\u1796\u17D2\u179A\u17C7\u179A\u17B6\u1787\u17B6\u178E\u17B6\u1785\u1780\u17D2\u179A\u1780\u1798\u17D2\u1796\u17BB\u1787\u17B6"), /* @__PURE__ */ h("div", { className: "muol" }, "\u1787\u17B6\u178F\u17B7 \u179F\u17B6\u179F\u1793\u17B6 \u1796\u17D2\u179A\u17C7\u1798\u17A0\u17B6\u1780\u17D2\u179F\u178F\u17D2\u179A")), /* @__PURE__ */ h("div", { className: "bk-photo" }, d.photo ? /* @__PURE__ */ h("img", { src: d.photo, alt: "" }) : /* @__PURE__ */ h("span", null, "\u179A\u17BC\u1794\u1790\u178F")), /* @__PURE__ */ h("div", { className: "bk-row" }, /* @__PURE__ */ h("b", null, "\u1782\u17C4\u178F\u17D2\u178F\u1793\u17B6\u1798 \u1793\u17B7\u1784\u1793\u17B6\u1798"), /* @__PURE__ */ h("span", { className: "bk-v" }, st.name), /* @__PURE__ */ h("b", null, "\u1797\u17C1\u1791"), /* @__PURE__ */ h("span", { className: "bk-v" }, st.sex)), /* @__PURE__ */ h("div", { className: "bk-row" }, /* @__PURE__ */ h("b", null, "\u1790\u17D2\u1784\u17C3\u1781\u17C2\u1786\u17D2\u1793\u17B6\u17C6\u1780\u17C6\u178E\u17BE\u178F"), /* @__PURE__ */ h("span", { className: "bk-v" }, st.dob)), /* @__PURE__ */ h("div", { className: "bk-two" }, /* @__PURE__ */ h("div", null, /* @__PURE__ */ h("div", { className: "bk-h" }, "\u1791\u17B8\u1780\u1793\u17D2\u179B\u17C2\u1784\u1780\u17C6\u178E\u17BE\u178F"), [["\u1797\u17BC\u1798\u17B7", "bV"], ["\u1783\u17BB\u17C6/\u179F\u1784\u17D2\u1780\u17B6\u178F\u17CB", "bC"], ["\u179F\u17D2\u179A\u17BB\u1780/\u1781\u178E\u17D2\u178C", "bD"], ["\u1781\u17C1\u178F\u17D2\u178F/\u1780\u17D2\u179A\u17BB\u1784", "bP"]].map(([l, k]) => /* @__PURE__ */ h("div", { className: "bk-row", key: k }, /* @__PURE__ */ h("b", null, l), /* @__PURE__ */ h(Box, { k, v: a[k] })))), /* @__PURE__ */ h("div", null, /* @__PURE__ */ h("div", { className: "bk-h" }, "\u1791\u17B8\u179B\u17C6\u1793\u17C5\u1794\u1785\u17D2\u1785\u17BB\u1794\u17D2\u1794\u1793\u17D2\u1793"), [["\u1797\u17BC\u1798\u17B7", "rV"], ["\u1783\u17BB\u17C6/\u179F\u1784\u17D2\u1780\u17B6\u178F\u17CB", "rC"], ["\u179F\u17D2\u179A\u17BB\u1780/\u1781\u178E\u17D2\u178C", "rD"], ["\u1781\u17C1\u178F\u17D2\u178F/\u1780\u17D2\u179A\u17BB\u1784", "rP"]].map(([l, k]) => /* @__PURE__ */ h("div", { className: "bk-row", key: k }, /* @__PURE__ */ h("b", null, l), /* @__PURE__ */ h(Box, { k, v: a[k] }))))), /* @__PURE__ */ h("div", { className: "bk-two" }, /* @__PURE__ */ h("div", { className: "bk-row" }, /* @__PURE__ */ h("b", null, "\u1788\u17D2\u1798\u17C4\u17C7\u17AA\u1796\u17BB\u1780"), /* @__PURE__ */ h(Box, { k: "fa", v: a.fa })), /* @__PURE__ */ h("div", { className: "bk-row" }, /* @__PURE__ */ h("b", null, "\u1798\u17BB\u1781\u179A\u1794\u179A"), /* @__PURE__ */ h(Box, { k: "faJ", v: a.faJ }))), /* @__PURE__ */ h("div", { className: "bk-two" }, /* @__PURE__ */ h("div", { className: "bk-row" }, /* @__PURE__ */ h("b", null, "\u1788\u17D2\u1798\u17C4\u17C7\u1798\u17D2\u178A\u17B6\u1799"), /* @__PURE__ */ h(Box, { k: "mo", v: a.mo })), /* @__PURE__ */ h("div", { className: "bk-row" }, /* @__PURE__ */ h("b", null, "\u1798\u17BB\u1781\u179A\u1794\u179A"), /* @__PURE__ */ h(Box, { k: "moJ", v: a.moJ }))), /* @__PURE__ */ h("div", { className: "bk-row" }, /* @__PURE__ */ h("b", null, "\u179B\u17C1\u1781\u1791\u17BC\u179A\u179F\u17D0\u1796\u17D2\u1791"), /* @__PURE__ */ h(Box, { k: "phone", v: st.phone })), /* @__PURE__ */ h("div", { className: "bk-row" }, /* @__PURE__ */ h("b", null, "\u17A2\u179C\u178F\u17D2\u178F\u1798\u17B6\u1793\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1786\u17D2\u1793\u17B6\u17C6"), /* @__PURE__ */ h("span", { className: "bk-abs" }, /* @__PURE__ */ h("i", null, "\u1798\u17B6\u1793\u1785\u17D2\u1794\u17B6\u1794\u17CB"), /* @__PURE__ */ h("span", { className: "bk-v" }, d.abs[0])), /* @__PURE__ */ h("span", { className: "bk-abs" }, /* @__PURE__ */ h("i", null, "\u17A2\u178F\u17CB\u1785\u17D2\u1794\u17B6\u1794\u17CB"), /* @__PURE__ */ h("span", { className: "bk-v" }, d.abs[1])))), /* @__PURE__ */ h("div", { className: "bk-right" }, /* @__PURE__ */ h("table", { className: "bkt" }, /* @__PURE__ */ h("thead", null, /* @__PURE__ */ h("tr", null, /* @__PURE__ */ h("th", { colSpan: 9, className: "bkt-title muol" }, "\u179B\u1791\u17D2\u1792\u1795\u179B\u1793\u17C3\u1780\u17B6\u179A\u179F\u17B7\u1780\u17D2\u179F\u17B6\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1786\u17D2\u1793\u17B6\u17C6")), /* @__PURE__ */ h("tr", null, /* @__PURE__ */ h("th", { rowSpan: 2 }, "\u179B.\u179A"), /* @__PURE__ */ h("th", { rowSpan: 2 }, "\u1798\u17BB\u1781\u179C\u17B7\u1787\u17D2\u1787\u17B6"), /* @__PURE__ */ h("th", { colSpan: 2 }, "\u1786\u1798\u17B6\u179F\u17E1"), /* @__PURE__ */ h("th", { colSpan: 2 }, "\u1786\u1798\u17B6\u179F\u17E2"), /* @__PURE__ */ h("th", { colSpan: 2 }, "\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1786\u17D2\u1793\u17B6\u17C6"), /* @__PURE__ */ h("th", { rowSpan: 2 }, "\u1798\u17BC\u179B\u179C\u17B7\u1785\u17B6\u179A")), /* @__PURE__ */ h("tr", { className: "sub" }, /* @__PURE__ */ h("th", null, "\u1796\u17B7\u1793\u17D2\u1791\u17BB"), /* @__PURE__ */ h("th", null, "\u1785\u17C6.\u1790\u17D2\u1793\u17B6\u1780\u17CB"), /* @__PURE__ */ h("th", null, "\u1796\u17B7\u1793\u17D2\u1791\u17BB"), /* @__PURE__ */ h("th", null, "\u1785\u17C6.\u1790\u17D2\u1793\u17B6\u1780\u17CB"), /* @__PURE__ */ h("th", null, "\u1796\u17B7\u1793\u17D2\u1791\u17BB"), /* @__PURE__ */ h("th", null, "\u1785\u17C6.\u1790\u17D2\u1793\u17B6\u1780\u17CB"))), /* @__PURE__ */ h("tbody", null, d.rows.map((r) => /* @__PURE__ */ h("tr", { key: r.no }, /* @__PURE__ */ h("td", null, kd(r.no)), /* @__PURE__ */ h("td", { className: "l" }, r.name), cell(r.a[0]), cell(r.a[1], 1), cell(r.b[0]), cell(r.b[1], 1), cell(r.y[0]), cell(r.y[1], 1), /* @__PURE__ */ h("td", { className: "l" }, r.remark))), d.sum.map((r) => /* @__PURE__ */ h("tr", { key: r[0], className: "tot" }, /* @__PURE__ */ h("td", { colSpan: 2, className: "c" }, r[0]), cell(r[1]), /* @__PURE__ */ h("td", null), cell(r[2]), /* @__PURE__ */ h("td", null), cell(r[3]), /* @__PURE__ */ h("td", null), /* @__PURE__ */ h("td", null))), /* @__PURE__ */ h("tr", { className: "tot" }, /* @__PURE__ */ h("td", { colSpan: 2, className: "c" }, d.last.label), cell(d.last.a[0]), cell(d.last.a[1], 1), cell(d.last.b[0]), cell(d.last.b[1], 1), cell(d.last.y[0]), cell(d.last.y[1], 1), /* @__PURE__ */ h("td", { className: "l" }, d.last.remark)))), /* @__PURE__ */ h("div", { className: "bk-date" }, info.lunar))), /* @__PURE__ */ h("p", { className: "hint", style: { marginTop: 8 } }, "\u17A2\u179C\u178F\u17D2\u178F\u1798\u17B6\u1793\u1782\u17B7\u178F\u1796\u17B8\u1791\u17C6\u1796\u17D0\u179A \xAB\u17A2\u179C\u178F\u17D2\u178F\u1798\u17B6\u1793\xBB\u17D4 \u1798\u17BC\u179B\u179C\u17B7\u1785\u17B6\u179A = \u1793\u17B7\u1791\u17D2\u1791\u17C1\u179F\u1787\u17B6\u1796\u17B6\u1780\u17D2\u1799\u178F\u17B6\u1798\u1796\u17B7\u1793\u17D2\u1791\u17BB\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1786\u17D2\u1793\u17B6\u17C6\u1793\u17C3\u1798\u17BB\u1781\u179C\u17B7\u1787\u17D2\u1787\u17B6\u1793\u17B8\u1798\u17BD\u1799\u17D7\u17D4 \u1788\u17D2\u1798\u17C4\u17C7 \u1797\u17C1\u1791 \u1790\u17D2\u1784\u17C3\u1780\u17C6\u178E\u17BE\u178F \u1780\u17C2\u1794\u17B6\u1793\u1780\u17D2\u1793\u17BB\u1784\u1794\u1789\u17D2\u1787\u17B8\u179F\u17B7\u179F\u17D2\u179F\u17D4"), pdf ? /* @__PURE__ */ h(PdfDialog, { spec: pdf, onClose: () => setPdf(null) }) : null, tdlg ? /* @__PURE__ */ h(TeacherDialog, { onClose: () => setTdlg(false) }) : null);
+  }
+  function TeacherDialog({ onClose }) {
+    const { S, mut, toast } = useApp();
+    const [v, setV] = useState(() => S.subjects.map((x) => x.teacher || ""));
+    const save = () => {
+      mut(["settings"], (d) => {
+        d.settings.subjects.forEach((x, i) => {
+          x.teacher = (v[i] || "").trim();
+        });
+      });
+      toast("\u1794\u17B6\u1793\u179A\u1780\u17D2\u179F\u17B6\u1791\u17BB\u1780\u1788\u17D2\u1798\u17C4\u17C7\u1782\u17D2\u179A\u17BC\u1794\u1784\u17D2\u179A\u17C0\u1793");
+      onClose();
+    };
+    return /* @__PURE__ */ h(Dialog, { title: "\u1788\u17D2\u1798\u17C4\u17C7\u1782\u17D2\u179A\u17BC\u1794\u1784\u17D2\u179A\u17C0\u1793\u178F\u17B6\u1798\u1798\u17BB\u1781\u179C\u17B7\u1787\u17D2\u1787\u17B6", onClose, foot: /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h("button", { className: "btn", onClick: onClose }, "\u1794\u17C4\u17C7\u1794\u1784\u17CB"), /* @__PURE__ */ h("button", { className: "btn btn-primary", onClick: save }, "\u179A\u1780\u17D2\u179F\u17B6\u1791\u17BB\u1780")) }, /* @__PURE__ */ h("div", { className: "form-grid" }, S.subjects.map((sb, i) => /* @__PURE__ */ h(Field, { key: sb.id, label: sb.name }, /* @__PURE__ */ h(TextIn, { value: v[i], onChange: (x) => setV((p) => p.map((q, j) => j === i ? x : q)), placeholder: "\u1788\u17D2\u1798\u17C4\u17C7\u1782\u17D2\u179A\u17BC" })))), /* @__PURE__ */ h("p", { className: "hint", style: { marginTop: 8 } }, "\u1788\u17D2\u1798\u17C4\u17C7\u1793\u17C1\u17C7\u1793\u17B9\u1784\u1785\u17C1\u1789\u178A\u17C4\u1799\u179F\u17D2\u179C\u17D0\u1799\u1794\u17D2\u179A\u179C\u178F\u17D2\u178F\u17B7\u1780\u17D2\u1793\u17BB\u1784\u1787\u17BD\u179A \xAB\u1798\u17BC\u179B\u179C\u17B7\u1785\u17B6\u179A \u17A0\u178F\u17D2\u1790\u179B\u17C1\u1781\u17B6 \u1793\u17B7\u1784\u1788\u17D2\u1798\u17C4\u17C7\u1782\u17D2\u179A\u17BC\xBB \u1793\u17C5\u1796\u17C1\u179B\u1794\u17C4\u17C7\u1796\u17BB\u1798\u17D2\u1796\u179F\u17C0\u179C\u1797\u17C5\u179F\u17B7\u1780\u17D2\u1781\u17B6\u1782\u17B6\u179A\u17B7\u1780\u17D4"));
   }
   const CC_GUIDE = {
     title: "\u179F\u17C1\u1785\u1780\u17D2\u178F\u17B8\u178E\u17C2\u1793\u17B6\u17C6\u1794\u17C6\u1796\u17C1\u1789\u178F\u17B6\u179A\u17B6\u1784\u1785\u17C6\u1793\u17BD\u1793\u179F\u17B7\u179F\u17D2\u179F\u178F\u17B6\u1798\u1790\u17D2\u1793\u17B6\u1780\u17CB",
@@ -3956,9 +4140,5 @@
   ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ h(App, null));
 })();
 </script>
-<script>
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-  navigator.serviceWorker.register('sw.js').catch(function () {});
-  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
-}
-</script>
+
+<script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(function(){});</script>
