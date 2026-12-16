@@ -2281,8 +2281,9 @@
     return /* @__PURE__ */ h("input", { className: "input", value: value === void 0 || value === null ? "" : value, onChange: (e) => onChange(e.target.value), ...p });
   }
   const Pill = ({ tone = "muted", children }) => /* @__PURE__ */ h("span", { className: "pill t-" + tone }, children);
-  function ExportMenu({ getSpec, label = "\u1791\u17B6\u1789\u1799\u1780", only }) {
-    const { S, D, toast } = useApp();
+  function ExportMenu({ getSpec, label = "\u1791\u17B6\u1789\u1799\u1780", only, ctx }) {
+    const A0 = useApp();
+    const S = ctx ? ctx.S : A0.S, D = ctx ? ctx.D : A0.D, toast = A0.toast;
     const [open, setOpen] = useState(false);
     const [pdfSpec, setPdfSpec] = useState(null);
     const ref = useRef(null);
@@ -2316,14 +2317,15 @@
       const r = await saveFile(base + "." + fmt, data);
       toast(r.ok ? "\u1794\u17B6\u1793\u179A\u1780\u17D2\u179F\u17B6\u1791\u17BB\u1780\u17AF\u1780\u179F\u17B6\u179A " + fmt.toUpperCase() : r.reason === "declined" ? "\u1794\u17B6\u1793\u1794\u17C4\u17C7\u1794\u1784\u17CB\u1780\u17B6\u179A\u1791\u17B6\u1789\u1799\u1780" : r.reason === "unavailable" ? "\u1780\u17B6\u179A\u1791\u17B6\u1789\u1799\u1780\u1798\u17B7\u1793\u17A2\u17B6\u1785\u1794\u17D2\u179A\u17BE\u1794\u17B6\u1793\u1793\u17C5\u1791\u17B8\u1793\u17C1\u17C7" : "\u1791\u17B6\u1789\u1799\u1780\u1798\u17B7\u1793\u1794\u17B6\u1793\u179F\u1798\u17D2\u179A\u17C1\u1785");
     };
-    if (only) return /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h("button", { className: "btn", onClick: () => go(only) }, /* @__PURE__ */ h(Icon, { n: only === "pdf" ? "Printer" : "FileSpreadsheet", size: 16 }), label), pdfSpec ? /* @__PURE__ */ h(PdfDialog, { spec: pdfSpec, onClose: () => setPdfSpec(null) }) : null);
-    return /* @__PURE__ */ h("div", { className: "menu-wrap", ref }, /* @__PURE__ */ h("button", { className: "btn", onClick: () => setOpen(!open), "aria-haspopup": "menu", "aria-expanded": open }, /* @__PURE__ */ h(Icon, { n: "Download", size: 16 }), label, /* @__PURE__ */ h(Icon, { n: "ChevronDown", size: 14 })), open ? /* @__PURE__ */ h("div", { className: "menu", role: "menu" }, /* @__PURE__ */ h("button", { role: "menuitem", onClick: () => go("pdf") }, /* @__PURE__ */ h(Icon, { n: "Printer", size: 16 }), "\u1794\u17C4\u17C7\u1796\u17BB\u1798\u17D2\u1796 / PDF (A4)"), /* @__PURE__ */ h("button", { role: "menuitem", onClick: () => go("xlsx") }, /* @__PURE__ */ h(Icon, { n: "FileSpreadsheet", size: 16 }), "Excel (.xlsx)"), /* @__PURE__ */ h("button", { role: "menuitem", onClick: () => go("csv") }, /* @__PURE__ */ h(Icon, { n: "FileText", size: 16 }), "CSV (.csv)"), /* @__PURE__ */ h("button", { role: "menuitem", onClick: () => go("html") }, /* @__PURE__ */ h(Icon, { n: "Globe", size: 16 }), "HTML (.html)")) : null, pdfSpec ? /* @__PURE__ */ h(PdfDialog, { spec: pdfSpec, onClose: () => setPdfSpec(null) }) : null);
+    if (only) return /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h("button", { className: "btn", onClick: () => go(only) }, /* @__PURE__ */ h(Icon, { n: only === "pdf" ? "Printer" : "FileSpreadsheet", size: 16 }), label), pdfSpec ? /* @__PURE__ */ h(PdfDialog, { spec: pdfSpec, ctxS: ctx ? ctx.S : null, onClose: () => setPdfSpec(null) }) : null);
+    return /* @__PURE__ */ h("div", { className: "menu-wrap", ref }, /* @__PURE__ */ h("button", { className: "btn", onClick: () => setOpen(!open), "aria-haspopup": "menu", "aria-expanded": open }, /* @__PURE__ */ h(Icon, { n: "Download", size: 16 }), label, /* @__PURE__ */ h(Icon, { n: "ChevronDown", size: 14 })), open ? /* @__PURE__ */ h("div", { className: "menu", role: "menu" }, /* @__PURE__ */ h("button", { role: "menuitem", onClick: () => go("pdf") }, /* @__PURE__ */ h(Icon, { n: "Printer", size: 16 }), "\u1794\u17C4\u17C7\u1796\u17BB\u1798\u17D2\u1796 / PDF (A4)"), /* @__PURE__ */ h("button", { role: "menuitem", onClick: () => go("xlsx") }, /* @__PURE__ */ h(Icon, { n: "FileSpreadsheet", size: 16 }), "Excel (.xlsx)"), /* @__PURE__ */ h("button", { role: "menuitem", onClick: () => go("csv") }, /* @__PURE__ */ h(Icon, { n: "FileText", size: 16 }), "CSV (.csv)"), /* @__PURE__ */ h("button", { role: "menuitem", onClick: () => go("html") }, /* @__PURE__ */ h(Icon, { n: "Globe", size: 16 }), "HTML (.html)")) : null, pdfSpec ? /* @__PURE__ */ h(PdfDialog, { spec: pdfSpec, ctxS: ctx ? ctx.S : null, onClose: () => setPdfSpec(null) }) : null);
   }
   function PdfButton({ getSpec, label = "\u1794\u17C4\u17C7\u1796\u17BB\u1798\u17D2\u1796 / PDF" }) {
     return /* @__PURE__ */ h(ExportMenu, { getSpec, only: "pdf", label });
   }
-  function PdfDialog({ spec, onClose }) {
-    const { S, toast } = useApp();
+  function PdfDialog({ spec, onClose, ctxS }) {
+    const A0 = useApp();
+    const S = ctxS || A0.S, toast = A0.toast;
     const [orient, setOrient] = useState("auto");
     const [fit, setFit] = useState("one");
     const [res, setRes] = useState(null);
@@ -3525,6 +3527,184 @@
     };
     return /* @__PURE__ */ h(Dialog, { title: "\u1788\u17D2\u1798\u17C4\u17C7\u1782\u17D2\u179A\u17BC\u1794\u1784\u17D2\u179A\u17C0\u1793\u178F\u17B6\u1798\u1798\u17BB\u1781\u179C\u17B7\u1787\u17D2\u1787\u17B6", onClose, foot: /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h("button", { className: "btn", onClick: onClose }, "\u1794\u17C4\u17C7\u1794\u1784\u17CB"), /* @__PURE__ */ h("button", { className: "btn btn-primary", onClick: save }, "\u179A\u1780\u17D2\u179F\u17B6\u1791\u17BB\u1780")) }, /* @__PURE__ */ h("div", { className: "form-grid" }, S.subjects.map((sb, i) => /* @__PURE__ */ h(Field, { key: sb.id, label: sb.name }, /* @__PURE__ */ h(TextIn, { value: v[i], onChange: (x) => setV((p) => p.map((q, j) => j === i ? x : q)), placeholder: "\u1788\u17D2\u1798\u17C4\u17C7\u1782\u17D2\u179A\u17BC" })))), /* @__PURE__ */ h("p", { className: "hint", style: { marginTop: 8 } }, "\u1788\u17D2\u1798\u17C4\u17C7\u1793\u17C1\u17C7\u1793\u17B9\u1784\u1785\u17C1\u1789\u178A\u17C4\u1799\u179F\u17D2\u179C\u17D0\u1799\u1794\u17D2\u179A\u179C\u178F\u17D2\u178F\u17B7\u1780\u17D2\u1793\u17BB\u1784\u1787\u17BD\u179A \xAB\u1798\u17BC\u179B\u179C\u17B7\u1785\u17B6\u179A \u17A0\u178F\u17D2\u1790\u179B\u17C1\u1781\u17B6 \u1793\u17B7\u1784\u1788\u17D2\u1798\u17C4\u17C7\u1782\u17D2\u179A\u17BC\xBB \u1793\u17C5\u1796\u17C1\u179B\u1794\u17C4\u17C7\u1796\u17BB\u1798\u17D2\u1796\u179F\u17C0\u179C\u1797\u17C5\u179F\u17B7\u1780\u17D2\u1781\u17B6\u1782\u17B6\u179A\u17B7\u1780\u17D4"));
   }
+  const SCH_KEY = "cm_school_v1";
+  const schLoad = () => {
+    try {
+      const o = JSON.parse(localStorage.getItem(SCH_KEY) || "null");
+      return o && Array.isArray(o.classes) ? o : { classes: [] };
+    } catch (e) {
+      return { classes: [] };
+    }
+  };
+  const schSave = (o) => {
+    try {
+      localStorage.setItem(SCH_KEY, JSON.stringify(o));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  };
+  const gradeNo = (name) => {
+    const m = String(name || "").match(/[0-9០-៩]+/);
+    if (!m) return "?";
+    return m[0].replace(/[០-៩]/g, (c) => String("\u17E0\u17E1\u17E2\u17E3\u17E4\u17E5\u17E6\u17E7\u17E8\u17E9".indexOf(c)));
+  };
+  const pickDocs = (docs) => {
+    const o = {};
+    Object.keys(docs).forEach((id) => {
+      if (id.indexOf("photo-") !== 0 || id === "photo-_sigT" || id === "photo-_stamp") o[id] = docs[id];
+    });
+    return o;
+  };
+  function SchoolPage() {
+    const { D, S, toast, ask } = useApp();
+    const [store, setStore] = useState(schLoad);
+    const [P, setP] = useState("S1");
+    const [bk, setBk] = useState(null);
+    const [bsid, setBsid] = useState("");
+    const [ck, setCk] = useState("");
+    const [pd, setPd] = useState("S1");
+    const fileRef = useRef(null);
+    const commit = (classes) => {
+      const o = { classes };
+      if (!schSave(o)) toast("\u1791\u17C6\u17A0\u17C6\u1791\u17B7\u1793\u17D2\u1793\u1793\u17D0\u1799\u1792\u17C6\u1796\u17C1\u1780 \u1798\u17B7\u1793\u17A2\u17B6\u1785\u179A\u1780\u17D2\u179F\u17B6\u1791\u17BB\u1780\u1780\u17D2\u1793\u17BB\u1784\u1780\u1798\u17D2\u1798\u179C\u17B7\u1792\u17B8\u179A\u17BB\u1780\u179A\u1780\u1794\u17B6\u1793");
+      setStore(o);
+    };
+    const upsert = (list, item) => {
+      const i = list.findIndex((c) => c.key === item.key);
+      const n = list.slice();
+      if (i >= 0) n[i] = item;
+      else n.push(item);
+      return n;
+    };
+    const mk = (docs, label) => {
+      const st = mergeSettings(docs.settings);
+      return { key: String(st.className || label || "?").trim(), year: st.year || "", savedAt: (/* @__PURE__ */ new Date()).toISOString(), docs: pickDocs(docs) };
+    };
+    const addCurrent = () => {
+      const docs = {};
+      allDocIds(D).forEach((id) => {
+        if (id !== "meta" && (id.indexOf("photo-") !== 0 || id === "photo-_sigT" || id === "photo-_stamp")) docs[id] = docBody(id, D);
+      });
+      commit(upsert(store.classes, mk(docs)));
+      toast("\u1794\u17B6\u1793\u1794\u1793\u17D2\u1790\u17C2\u1798\u1790\u17D2\u1793\u17B6\u1780\u17CB\u1794\u1785\u17D2\u1785\u17BB\u1794\u17D2\u1794\u1793\u17D2\u1793 \xAB" + S.className + "\xBB");
+    };
+    const onFiles = async (e) => {
+      const fs = Array.from(e.target.files || []);
+      e.target.value = "";
+      if (!fs.length) return;
+      let list = store.classes, ok = 0, bad = [];
+      for (const f of fs) {
+        try {
+          const o = JSON.parse(await f.text());
+          if (!o || !o.docs || !o.docs.settings || !o.docs.students) throw new Error("bad");
+          list = upsert(list, mk(o.docs, f.name.replace(/\.json$/i, "")));
+          ok++;
+        } catch (err) {
+          bad.push(f.name);
+        }
+      }
+      if (ok) commit(list);
+      toast((ok ? "\u1794\u17B6\u1793\u1793\u17B6\u17C6\u1785\u17BC\u179B " + ok + " \u1790\u17D2\u1793\u17B6\u1780\u17CB" : "") + (bad.length ? (ok ? " \xB7 " : "") + "\u17AF\u1780\u179F\u17B6\u179A\u1798\u17B7\u1793\u178F\u17D2\u179A\u17B9\u1798\u178F\u17D2\u179A\u17BC\u179C\u17D6 " + bad.join(", ") : ""));
+    };
+    const del = (k) => ask({ title: "\u179B\u17BB\u1794\u1790\u17D2\u1793\u17B6\u1780\u17CB \xAB" + k + "\xBB \u1785\u17C1\u1789\u1796\u17B8\u1791\u17B7\u178A\u17D2\u178B\u1797\u17B6\u1796\u179F\u17B6\u179B\u17B6", body: "\u1791\u17B7\u1793\u17D2\u1793\u1793\u17D0\u1799\u1790\u17D2\u1793\u17B6\u1780\u17CB\u1793\u17C1\u17C7\u1780\u17D2\u1793\u17BB\u1784\u1791\u17C6\u1796\u17D0\u179A\u1793\u17C1\u17C7\u1793\u17B9\u1784\u178F\u17D2\u179A\u17BC\u179C\u179B\u17BB\u1794 (\u1798\u17B7\u1793\u1794\u17C9\u17C7\u1796\u17B6\u179B\u17CB\u1791\u17B7\u1793\u17D2\u1793\u1793\u17D0\u1799\u179A\u1794\u179F\u17CB\u1790\u17D2\u1793\u17B6\u1780\u17CB\u1793\u17C4\u17C7\u1791\u17C1)\u17D4", okLabel: "\u179B\u17BB\u1794", onOk: () => commit(store.classes.filter((c) => c.key !== k)) });
+    const data = useMemo(() => store.classes.map((c) => {
+      try {
+        const Dc2 = buildState(Object.assign({}, c.docs, { meta: { noSeed: true } }));
+        const Ec2 = makeEngine(Dc2);
+        const has = Ec2.hasData(P);
+        const rows = has ? Ec2.result(P) : [];
+        const T = Ec2.summarize(rows);
+        const ranked2 = rows.filter((r) => r.avg > 0);
+        const avg = ranked2.length ? r2(ranked2.reduce((a, r) => a + r.avg, 0) / ranked2.length) : 0;
+        const grades2 = Dc2.settings.grades.slice().sort((a, b) => b.min - a.min);
+        return { Dc: Dc2, Ec: Ec2, c, g: gradeNo(c.key), n: Dc2.students.filter((s) => s.status !== "left").length, nf: Dc2.students.filter((s) => s.status !== "left" && isFemale(s)).length, has, T, avg, rows, grades: grades2, all: Dc2.students.length };
+      } catch (err) {
+        return { c, Dc, Ec, g: gradeNo(c.key), n: 0, nf: 0, has: false, T: null, avg: 0, rows: [], grades: [], err: 1 };
+      }
+    }).sort((a, b) => a.g === b.g ? a.c.key.localeCompare(b.c.key) : String(a.g).localeCompare(String(b.g), void 0, { numeric: true })), [store, P]);
+    const pct = (a, b) => b ? Math.round(a / b * 1e3) / 10 + "%" : "\u2014";
+    const head = ["\u1790\u17D2\u1793\u17B6\u1780\u17CB", "\u179F\u17B7\u179F\u17D2\u179F\u179F\u179A\u17BB\u1794", "\u179F\u17D2\u179A\u17B8", "\u1798\u17B6\u1793\u1798\u1792\u17D2\u1799\u1798\u1797\u17B6\u1782", "\u1787\u17B6\u1794\u17CB", "\u179F\u17D2\u179A\u17B8", "\u1792\u17D2\u179B\u17B6\u1780\u17CB", "\u179F\u17D2\u179A\u17B8", "% \u1787\u17B6\u1794\u17CB", "\u1798\u1792\u17D2\u1799\u1798\u1797\u17B6\u1782\u1790\u17D2\u1793\u17B6\u1780\u17CB", "\u1786\u17D2\u1793\u17B6\u17C6\u179F\u17B7\u1780\u17D2\u179F\u17B6"];
+    const body = [];
+    const grades = {};
+    data.forEach((d) => {
+      (grades[d.g] = grades[d.g] || []).push(d);
+    });
+    const tot = (arr) => {
+      const z = { n: 0, nf: 0, rk: 0, p: 0, pf: 0, f: 0, ff: 0, sa: 0 };
+      arr.forEach((d) => {
+        z.n += d.n;
+        z.nf += d.nf;
+        if (d.T) {
+          z.rk += d.T.ranked;
+          z.p += d.T.pass;
+          z.pf += d.T.passF;
+          z.f += d.T.fail;
+          z.ff += d.T.failF;
+          z.sa += d.avg * d.T.ranked;
+        }
+      });
+      return z;
+    };
+    const rowOf = (lab, z, yr) => [lab, z.n, z.nf, z.rk, z.p, z.pf, z.f, z.ff, pct(z.p, z.rk), z.rk ? r2(z.sa / z.rk) : "\u2014", yr || ""];
+    Object.keys(grades).sort((a, b) => String(a).localeCompare(String(b), void 0, { numeric: true })).forEach((g) => {
+      grades[g].forEach((d) => body.push(d.T && d.has ? rowOf(d.c.key, tot([d]), d.c.year) : [d.c.key, d.n, d.nf, "\u2014", "\u2014", "\u2014", "\u2014", "\u2014", "\u2014", "\u2014", d.c.year]));
+      if (grades[g].length > 1 || Object.keys(grades).length > 1) body.push(rowOf("\u179F\u179A\u17BB\u1794\u1780\u1798\u17D2\u179A\u17B7\u178F " + g, tot(grades[g])));
+    });
+    if (data.length > 1 && Object.keys(grades).length > 1) body.push(rowOf("\u179F\u179A\u17BB\u1794\u1791\u17B6\u17C6\u1784\u179F\u17B6\u179B\u17B6", tot(data)));
+    const perName = { S1: "\u1786\u1798\u17B6\u179F\u1791\u17B8\u17E1", S2: "\u1786\u1798\u17B6\u179F\u1791\u17B8\u17E2", Y: "\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1786\u17D2\u1793\u17B6\u17C6" }[P];
+    const spec = { sheet: "\u1791\u17B7\u178A\u17D2\u178B\u1797\u17B6\u1796\u179F\u17B6\u179B\u17B6", file: "school-overview-" + P, title: "\u179A\u1794\u17B6\u1799\u1780\u17B6\u179A\u178E\u17CD\u179F\u179A\u17BB\u1794\u1791\u17B6\u17C6\u1784\u179F\u17B6\u179B\u17B6 \u2014 " + perName, meta: [S.school || ""], head, body, foot: [], orient: "landscape" };
+    const gk = data.length && data[0].grades.length ? data[0].grades : S.grades.slice().sort((a, b) => b.min - a.min);
+    const spec2 = { sheet: "\u1793\u17B7\u1791\u17D2\u1791\u17C1\u179F", file: "school-grades-" + P, title: "\u1793\u17B7\u1791\u17D2\u1791\u17C1\u179F\u178F\u17B6\u1798\u1790\u17D2\u1793\u17B6\u1780\u17CB \u2014 " + perName, meta: [S.school || ""], head: ["\u1790\u17D2\u1793\u17B6\u1780\u17CB"].concat(gk.map((g) => g.k)), body: data.filter((d) => d.T && d.has).map((d) => [d.c.key].concat(gk.map((g) => d.T.g[g.k] ? d.T.g[g.k].n : 0))), foot: [], orient: "landscape" };
+    const top = [];
+    data.forEach((d) => d.rows.filter((r) => r.avg > 0).forEach((r) => top.push({ g: d.g, cls: d.c.key, name: r.st.name, sex: r.st.sex, avg: r.avg })));
+    const lvls = Object.keys(grades).sort((a, b) => String(a).localeCompare(String(b), void 0, { numeric: true }));
+    const topBody = [];
+    lvls.forEach((g) => {
+      top.filter((t) => t.g === g).sort((a, b) => b.avg - a.avg).slice(0, 10).forEach((t, i) => topBody.push(["\u1780\u1798\u17D2\u179A\u17B7\u178F " + g, i + 1, t.name, t.sex, t.cls, t.avg]));
+    });
+    const spec3 = { sheet: "\u1780\u17C6\u1796\u17BC\u179B\u178F\u17B6\u1798\u1780\u1798\u17D2\u179A\u17B7\u178F", file: "school-top-" + P, title: "\u179F\u17B7\u179F\u17D2\u179F\u1796\u17BC\u1780\u17C2\u178F\u17B6\u1798\u1780\u1798\u17D2\u179A\u17B7\u178F (\u1780\u17C6\u1796\u17BC\u179B \u17E1\u17E0) \u2014 " + perName, meta: [S.school || ""], head: ["\u1780\u1798\u17D2\u179A\u17B7\u178F", "\u1785\u17C6.", "\u1782\u17C4\u178F\u17D2\u178F\u1793\u17B6\u1798 \u1793\u17B7\u1784\u1793\u17B6\u1798", "\u1797\u17C1\u1791", "\u1790\u17D2\u1793\u17B6\u1780\u17CB", "\u1798\u1792\u17D2\u1799\u1798\u1797\u17B6\u1782"], body: topBody, foot: [], orient: "portrait" };
+    const curC = data.find((d) => d.c.key === ck) || data[0];
+    let rosterS = null, resS = null, pdOpts = [];
+    if (curC && curC.Ec) {
+      pdOpts = ACAD_ORDER.filter((m) => curC.Ec.hasData(m)).concat(["S1", "S2", "Y"].filter((m) => curC.Ec.hasData(m)));
+      const pp = pdOpts.includes(pd) ? pd : pdOpts[0] || null;
+      rosterS = rosterSpec(curC.Dc);
+      rosterS.file = "roster-" + curC.c.key;
+      rosterS.title = "\u1794\u1789\u17D2\u1787\u17B8\u1788\u17D2\u1798\u17C4\u17C7\u179F\u17B7\u179F\u17D2\u179F \u1790\u17D2\u1793\u17B6\u1780\u17CB\u1791\u17B8 " + curC.c.key;
+      resS = pp ? resultSpec(curC.Ec, pp, false) : null;
+      if (resS) resS.file = "result-" + curC.c.key + "-" + pp;
+      curC.pp = pp;
+    }
+    const detail = curC && curC.Ec ? /* @__PURE__ */ h("section", { className: "card pad", style: { display: "grid", gap: 12 } }, /* @__PURE__ */ h("h2", { className: "h2" }, "\u1796\u17D0\u178F\u17CC\u1798\u17B6\u1793\u179B\u1798\u17D2\u17A2\u17B7\u178F\u178F\u17B6\u1798\u1790\u17D2\u1793\u17B6\u1780\u17CB"), /* @__PURE__ */ h("div", { className: "toolbar" }, data.map((d) => /* @__PURE__ */ h("button", { key: d.c.key, className: "btn " + (d.c.key === curC.c.key ? "btn-primary" : ""), onClick: () => {
+      setCk(d.c.key);
+      setPd("S1");
+    } }, d.c.key))), /* @__PURE__ */ h("div", { className: "actions", style: { justifyContent: "space-between" } }, /* @__PURE__ */ h("h3", { className: "h2" }, "\u17E1. \u1794\u1789\u17D2\u1787\u17B8\u1788\u17D2\u1798\u17C4\u17C7\u179F\u17B7\u179F\u17D2\u179F ", curC.c.key, " (", curC.Dc.students.length, " \u1793\u17B6\u1780\u17CB)"), /* @__PURE__ */ h(ExportMenu, { getSpec: () => rosterS, label: "\u1791\u17B6\u1789\u1799\u1780/\u1794\u17C4\u17C7\u1796\u17BB\u1798\u17D2\u1796" })), /* @__PURE__ */ h(SpecTable, { spec: Object.assign({}, rosterS, { sign: false }) }), /* @__PURE__ */ h("div", { className: "actions", style: { justifyContent: "space-between" } }, /* @__PURE__ */ h("h3", { className: "h2" }, "\u17E2. \u178F\u17B6\u179A\u17B6\u1784\u1796\u17B7\u1793\u17D2\u1791\u17BB ", curC.c.key), resS ? /* @__PURE__ */ h(ExportMenu, { getSpec: () => resS, label: "\u1791\u17B6\u1789\u1799\u1780/\u1794\u17C4\u17C7\u1796\u17BB\u1798\u17D2\u1796" }) : null), pdOpts.length ? /* @__PURE__ */ h("div", { className: "toolbar", style: { flexWrap: "wrap" } }, pdOpts.map((m) => /* @__PURE__ */ h("button", { key: m, className: "btn " + (m === curC.pp ? "btn-primary" : ""), onClick: () => setPd(m) }, periodName(m)))) : /* @__PURE__ */ h("div", { className: "empty" }, "\u1790\u17D2\u1793\u17B6\u1780\u17CB\u1793\u17C1\u17C7\u1798\u17B7\u1793\u1791\u17B6\u1793\u17CB\u1798\u17B6\u1793\u1796\u17B7\u1793\u17D2\u1791\u17BB\u1791\u17C1"), resS ? /* @__PURE__ */ h(SpecTable, { spec: Object.assign({}, resS, { sign: false }) }) : null) : null;
+    const ClassDetail = () => {
+      if (!curC || curC.err) return null;
+      const { Dc: Dc2, Ec: Ec2, c } = curC;
+      const Sc = Dc2.settings;
+      const ctx = { S: Sc, D: Dc2 };
+      const act = Dc2.students.filter((s) => s.status !== "left");
+      const pers = [["S1", "\u1786\u1798\u17B6\u179F\u1791\u17B8\u17E1"], ["S2", "\u1786\u1798\u17B6\u179F\u1791\u17B8\u17E2"], ["Y", "\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1786\u17D2\u1793\u17B6\u17C6"]];
+      const months = ACAD_ORDER.filter((m) => Ec2.hasData(m));
+      const bookSpec1 = (ids) => {
+        const build = bookBuilder(Dc2, Ec2, Sc);
+        return { file: "report-book-" + c.key + (ids.length === 1 ? "-" + ids[0] : ""), title: "\u179F\u17C0\u179C\u1797\u17C5\u179F\u17B7\u1780\u17D2\u1781\u17B6\u1782\u17B6\u179A\u17B7\u1780", book: { mode: "spread", items: act.filter((s) => ids.includes(s.id)).map((s) => build(s)) }, imgs: { sigT: Dc2.photos._sigT } };
+      };
+      const saveJson = async () => {
+        const docs = {};
+        allDocIds(Dc2).forEach((id) => {
+          if (id !== "meta") docs[id] = docBody(id, Dc2);
+        });
+        const r = await saveFile("class-" + c.key + "-" + String(c.year).replace(/\s/g, "") + ".json", JSON.stringify({ app: "classroom-manager", v: 1, saved: (/* @__PURE__ */ new Date()).toISOString(), docs }));
+        toast(r.ok ? "\u1794\u17B6\u1793\u179A\u1780\u17D2\u179F\u17B6\u1791\u17BB\u1780\u17AF\u1780\u179F\u17B6\u179A\u1794\u1798\u17D2\u179A\u17BB\u1784\u1791\u17BB\u1780\u1790\u17D2\u1793\u17B6\u1780\u17CB " + c.key : dlReason(r));
+      };
+      const line = (label, node) => /* @__PURE__ */ h("div", { className: "actions", style: { justifyContent: "space-between", borderBottom: "1px solid var(--line, #e5e7eb)", padding: "6px 0" } }, /* @__PURE__ */ h("span", null, label), /* @__PURE__ */ h("span", { className: "actions" }, node));
+      return /* @__PURE__ */ h("section", { className: "card pad", style: { display: "grid", gap: 8 } }, /* @__PURE__ */ h("div", { className: "actions", style: { justifyContent: "space-between" } }, /* @__PURE__ */ h("h2", { className: "h2" }, "\u17AF\u1780\u179F\u17B6\u179A\u178F\u17B6\u1798\u1790\u17D2\u1793\u17B6\u1780\u17CB (\u179F\u1798\u17D2\u179A\u17B6\u1794\u17CB\u1794\u1798\u17D2\u179A\u17BB\u1784\u1791\u17BB\u1780\u178F\u17B6\u1798\u1786\u17D2\u1793\u17B6\u17C6)")), /* @__PURE__ */ h("div", { className: "hint" }, "\u1790\u17D2\u1793\u17B6\u1780\u17CB ", c.key, " \xB7 \u1786\u17D2\u1793\u17B6\u17C6\u179F\u17B7\u1780\u17D2\u179F\u17B6 ", c.year, " \xB7 \u179F\u17B7\u179F\u17D2\u179F ", act.length, " \u1793\u17B6\u1780\u17CB\u17D4 \u1794\u17CA\u17BC\u178F\u17BB\u1784\u1793\u17B8\u1798\u17BD\u1799\u17D7\u1791\u17B6\u1789\u1799\u1780 Excel/CSV/HTML \u17AC\u1794\u17C4\u17C7\u1796\u17BB\u1798\u17D2\u1796 PDF \u1794\u17B6\u1793\u17D4"), line("\u17E1. \u1794\u1789\u17D2\u1787\u17B8\u1788\u17D2\u1798\u17C4\u17C7\u179F\u17B7\u179F\u17D2\u179F", /* @__PURE__ */ h(ExportMenu, { ctx, getSpec: () => rosterSpec(Dc2), label: "\u1794\u1789\u17D2\u1787\u17B8\u1788\u17D2\u1798\u17C4\u17C7" })), months.map((m) => line("\u17E2. \u1796\u17B7\u1793\u17D2\u1791\u17BB\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1781\u17C2 \u2014 " + periodName(m), /* @__PURE__ */ h(ExportMenu, { ctx, getSpec: () => resultSpec(Ec2, m, false), label: "\u178F\u17B6\u179A\u17B6\u1784\u1796\u17B7\u1793\u17D2\u1791\u17BB" }))), !months.length ? /* @__PURE__ */ h("div", { className: "hint" }, "\u1798\u17B7\u1793\u1791\u17B6\u1793\u17CB\u1798\u17B6\u1793\u1796\u17B7\u1793\u17D2\u1791\u17BB\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1781\u17C2") : null, pers.map(([k, l]) => Ec2.hasData(k) ? line("\u17E2. \u1796\u17B7\u1793\u17D2\u1791\u17BB" + l, /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h(ExportMenu, { ctx, getSpec: () => resultSpec(Ec2, k, false), label: "\u178F\u17B6\u179A\u17B6\u1784\u179B\u1791\u17D2\u1792\u1795\u179B" }), k !== "Y" ? /* @__PURE__ */ h(ExportMenu, { ctx, getSpec: () => transcriptSpec(Ec2, k, false), label: "\u178F\u17B6\u179A\u17B6\u1784\u1796\u17B7\u1793\u17D2\u1791\u17BB\u179B\u1798\u17D2\u17A2\u17B7\u178F" }) : null)) : null), Ec2.hasData("S1") || Ec2.hasData("S2") ? line("\u17E2. \u1796\u17B7\u1793\u17D2\u1791\u17BB\u178F\u17B6\u1798\u1798\u17BB\u1781\u179C\u17B7\u1787\u17D2\u1787\u17B6 (\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1786\u17D2\u1793\u17B6\u17C6)", /* @__PURE__ */ h(ExportMenu, { ctx, getSpec: () => subjectAnnualSpec(Ec2, false), label: "\u178F\u17B6\u179A\u17B6\u1784\u1798\u17BB\u1781\u179C\u17B7\u1787\u17D2\u1787\u17B6" })) : null, line("\u17E3. \u179F\u17C0\u179C\u1797\u17C5\u179F\u17B7\u1780\u17D2\u1781\u17B6\u1782\u17B6\u179A\u17B7\u1780 (\u1791\u17B6\u17C6\u1784\u1790\u17D2\u1793\u17B6\u1780\u17CB " + act.length + " \u1793\u17B6\u1780\u17CB)", /* @__PURE__ */ h("button", { className: "btn btn-primary", onClick: () => setBk({ spec: bookSpec1(act.map((s) => s.id)), S: Sc }) }, /* @__PURE__ */ h(Icon, { n: "Printer", size: 16 }), "PDF \u1791\u17B6\u17C6\u1784\u1790\u17D2\u1793\u17B6\u1780\u17CB")), line("\u17E3. \u179F\u17C0\u179C\u1797\u17C5\u179F\u17B7\u1780\u17D2\u1781\u17B6\u1782\u17B6\u179A\u17B7\u1780 (\u179F\u17B7\u179F\u17D2\u179F\u1798\u17D2\u1793\u17B6\u1780\u17CB)", /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h("select", { className: "select", value: bsid || act[0] && act[0].id || "", onChange: (e) => setBsid(e.target.value), "aria-label": "\u1787\u17D2\u179A\u17BE\u179F\u179F\u17B7\u179F\u17D2\u179F" }, act.map((s, i) => /* @__PURE__ */ h("option", { key: s.id, value: s.id }, i + 1, ". ", s.name))), /* @__PURE__ */ h("button", { className: "btn", onClick: () => setBk({ spec: bookSpec1([bsid || act[0] && act[0].id]), S: Sc }) }, /* @__PURE__ */ h(Icon, { n: "Printer", size: 16 }), "PDF"))), line("\u17AF\u1780\u179F\u17B6\u179A\u1794\u1798\u17D2\u179A\u17BB\u1784\u1791\u17BB\u1780\u1790\u17D2\u1793\u17B6\u1780\u17CB\u1793\u17C1\u17C7\u1791\u17B6\u17C6\u1784\u1798\u17BC\u179B (JSON)", /* @__PURE__ */ h("button", { className: "btn", onClick: saveJson }, /* @__PURE__ */ h(Icon, { n: "Save", size: 16 }), "\u1791\u17B6\u1789\u1799\u1780 JSON")), bk ? /* @__PURE__ */ h(PdfDialog, { spec: bk.spec, ctxS: bk.S, onClose: () => setBk(null) }) : null);
+    };
+    return /* @__PURE__ */ h("div", { style: { display: "grid", gap: 14 } }, /* @__PURE__ */ h(PageHead, { title: "\u1791\u17B7\u178A\u17D2\u178B\u1797\u17B6\u1796\u179F\u17B6\u179B\u17B6 (\u1790\u17D2\u1793\u17B6\u1780\u17CB\u1785\u17D2\u179A\u17BE\u1793)", sub: "\u179F\u179A\u17BB\u1794\u1791\u17B7\u1793\u17D2\u1793\u1793\u17D0\u1799\u1796\u17B8\u1790\u17D2\u1793\u17B6\u1780\u17CB\u1793\u17B8\u1798\u17BD\u1799\u17D7 \u178A\u17C4\u1799\u1793\u17B6\u17C6\u1785\u17BC\u179B\u17AF\u1780\u179F\u17B6\u179A\u1794\u1798\u17D2\u179A\u17BB\u1784\u1791\u17BB\u1780 (JSON) \u179A\u1794\u179F\u17CB\u1782\u17D2\u179A\u17BC\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1790\u17D2\u1793\u17B6\u1780\u17CB" }, /* @__PURE__ */ h("button", { className: "btn btn-primary", onClick: () => fileRef.current && fileRef.current.click() }, /* @__PURE__ */ h(Icon, { n: "Upload", size: 16 }), "\u1793\u17B6\u17C6\u1785\u17BC\u179B\u1790\u17D2\u1793\u17B6\u1780\u17CB (JSON \u1785\u17D2\u179A\u17BE\u1793\u17AF\u1780\u179F\u17B6\u179A)"), /* @__PURE__ */ h("button", { className: "btn", onClick: addCurrent }, /* @__PURE__ */ h(Icon, { n: "Plus", size: 16 }), "\u1794\u1793\u17D2\u1790\u17C2\u1798\u1790\u17D2\u1793\u17B6\u1780\u17CB\u1794\u1785\u17D2\u1785\u17BB\u1794\u17D2\u1794\u1793\u17D2\u1793 (", S.className, ")"), /* @__PURE__ */ h("input", { ref: fileRef, type: "file", accept: ".json,application/json", multiple: true, style: { display: "none" }, onChange: onFiles })), /* @__PURE__ */ h("section", { className: "card pad", style: { display: "grid", gap: 10 } }, /* @__PURE__ */ h("h2", { className: "h2" }, "\u179A\u1794\u17C0\u1794\u1794\u17D2\u179A\u17BE"), /* @__PURE__ */ h("ol", { className: "hint", style: { margin: 0, paddingLeft: 20, lineHeight: 1.8 } }, /* @__PURE__ */ h("li", null, "\u1782\u17D2\u179A\u17BC\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1790\u17D2\u1793\u17B6\u1780\u17CB\u1793\u17B8\u1798\u17BD\u1799\u17D7 \u1785\u17BC\u179B\u1791\u17C6\u1796\u17D0\u179A \xAB\u17AF\u1780\u179F\u17B6\u179A/\u179F\u17D2\u178A\u17B6\u179A\u1791\u17B7\u1793\u17D2\u1793\u1793\u17D0\u1799\xBB \u1785\u17BB\u1785 \xAB\u1794\u1798\u17D2\u179A\u17BB\u1784\u1791\u17BB\u1780\u1791\u17B7\u1793\u17D2\u1793\u1793\u17D0\u1799 (JSON)\xBB \u17A0\u17BE\u1799\u1795\u17D2\u1789\u17BE\u17AF\u1780\u179F\u17B6\u179A\u1798\u1780\u17A2\u17D2\u1793\u1780\u1791\u1791\u17BD\u179B\u1794\u1793\u17D2\u1791\u17BB\u1780\u179A\u17BD\u1798\u17D4"), /* @__PURE__ */ h("li", null, "\u1793\u17C5\u1791\u17B8\u1793\u17C1\u17C7 \u1785\u17BB\u1785 \xAB\u1793\u17B6\u17C6\u1785\u17BC\u179B\u1790\u17D2\u1793\u17B6\u1780\u17CB\xBB \u1787\u17D2\u179A\u17BE\u179F\u17AF\u1780\u179F\u17B6\u179A\u1791\u17B6\u17C6\u1784\u17A2\u179F\u17CB\u1780\u17D2\u1793\u17BB\u1784\u1796\u17C1\u179B\u178F\u17C2\u1798\u17BD\u1799 (\u1788\u17D2\u1798\u17C4\u17C7\u1790\u17D2\u1793\u17B6\u1780\u17CB\u1799\u1780\u1796\u17B8\u1780\u17B6\u179A\u1780\u17C6\u178E\u178F\u17CB \u17A7. 7A, 7B)\u17D4"), /* @__PURE__ */ h("li", null, "\u1785\u17BB\u1784\u1786\u1798\u17B6\u179F \u1794\u17BE\u1798\u17B6\u1793\u1780\u17B6\u179A\u1780\u17C2 \u1782\u17D2\u179A\u17B6\u1793\u17CB\u178F\u17C2\u1793\u17B6\u17C6\u1785\u17BC\u179B\u17AF\u1780\u179F\u17B6\u179A\u1790\u17D2\u1798\u17B8\u1798\u17D2\u178A\u1784\u1791\u17C0\u178F \u1790\u17D2\u1793\u17B6\u1780\u17CB\u178A\u17C2\u179B\u1798\u17B6\u1793\u1788\u17D2\u1798\u17C4\u17C7\u178A\u17BC\u1785\u1782\u17D2\u1793\u17B6\u1793\u17B9\u1784\u178F\u17D2\u179A\u17BC\u179C\u1787\u17C6\u1793\u17BD\u179F\u17D4"))), /* @__PURE__ */ h("div", { className: "toolbar" }, [["S1", "\u1786\u1798\u17B6\u179F\u1791\u17B8\u17E1"], ["S2", "\u1786\u1798\u17B6\u179F\u1791\u17B8\u17E2"], ["Y", "\u1794\u17D2\u179A\u1785\u17B6\u17C6\u1786\u17D2\u1793\u17B6\u17C6"]].map(([k, l]) => /* @__PURE__ */ h("button", { key: k, className: "btn " + (P === k ? "btn-primary" : ""), onClick: () => setP(k) }, l))), !data.length ? /* @__PURE__ */ h("div", { className: "card empty" }, "\u1798\u17B7\u1793\u1791\u17B6\u1793\u17CB\u1798\u17B6\u1793\u1790\u17D2\u1793\u17B6\u1780\u17CB\u1791\u17C1 \u2014 \u179F\u17BC\u1798\u1793\u17B6\u17C6\u1785\u17BC\u179B\u17AF\u1780\u179F\u17B6\u179A\u1794\u1798\u17D2\u179A\u17BB\u1784\u1791\u17BB\u1780 \u17AC\u1794\u1793\u17D2\u1790\u17C2\u1798\u1790\u17D2\u1793\u17B6\u1780\u17CB\u1794\u1785\u17D2\u1785\u17BB\u1794\u17D2\u1794\u1793\u17D2\u1793") : /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h("section", { className: "card pad", style: { display: "grid", gap: 10 } }, /* @__PURE__ */ h("div", { className: "actions", style: { justifyContent: "space-between" } }, /* @__PURE__ */ h("h2", { className: "h2" }, "\u178F\u17B6\u179A\u17B6\u1784\u179F\u179A\u17BB\u1794\u178F\u17B6\u1798\u1790\u17D2\u1793\u17B6\u1780\u17CB \u1793\u17B7\u1784\u1780\u1798\u17D2\u179A\u17B7\u178F"), /* @__PURE__ */ h(ExportMenu, { getSpec: () => spec, label: "\u1791\u17B6\u1789\u1799\u1780/\u1794\u17C4\u17C7\u1796\u17BB\u1798\u17D2\u1796" })), /* @__PURE__ */ h(SpecTable, { spec: Object.assign({}, spec, { sign: false }) })), /* @__PURE__ */ h("section", { className: "card pad", style: { display: "grid", gap: 10 } }, /* @__PURE__ */ h("div", { className: "actions", style: { justifyContent: "space-between" } }, /* @__PURE__ */ h("h2", { className: "h2" }, "\u1793\u17B7\u1791\u17D2\u1791\u17C1\u179F\u178F\u17B6\u1798\u1790\u17D2\u1793\u17B6\u1780\u17CB"), /* @__PURE__ */ h(ExportMenu, { getSpec: () => spec2, label: "\u1791\u17B6\u1789\u1799\u1780/\u1794\u17C4\u17C7\u1796\u17BB\u1798\u17D2\u1796" })), /* @__PURE__ */ h(SpecTable, { spec: Object.assign({}, spec2, { sign: false }) })), /* @__PURE__ */ h("section", { className: "card pad", style: { display: "grid", gap: 10 } }, /* @__PURE__ */ h("div", { className: "actions", style: { justifyContent: "space-between" } }, /* @__PURE__ */ h("h2", { className: "h2" }, "\u179F\u17B7\u179F\u17D2\u179F\u1796\u17BC\u1780\u17C2\u178F\u17B6\u1798\u1780\u1798\u17D2\u179A\u17B7\u178F (\u1780\u17C6\u1796\u17BC\u179B \u17E1\u17E0)"), /* @__PURE__ */ h(ExportMenu, { getSpec: () => spec3, label: "\u1791\u17B6\u1789\u1799\u1780/\u1794\u17C4\u17C7\u1796\u17BB\u1798\u17D2\u1796" })), /* @__PURE__ */ h(SpecTable, { spec: Object.assign({}, spec3, { sign: false }) })), detail, ClassDetail(), /* @__PURE__ */ h("section", { className: "card pad", style: { display: "grid", gap: 8 } }, /* @__PURE__ */ h("h2", { className: "h2" }, "\u1790\u17D2\u1793\u17B6\u1780\u17CB\u178A\u17C2\u179B\u1794\u17B6\u1793\u1793\u17B6\u17C6\u1785\u17BC\u179B"), data.map((d) => /* @__PURE__ */ h("div", { key: d.c.key, className: "actions", style: { justifyContent: "space-between", borderBottom: "1px solid var(--line, #e5e7eb)", paddingBottom: 6 } }, /* @__PURE__ */ h("span", null, /* @__PURE__ */ h("b", null, d.c.key), " \xB7 ", d.n, " \u1793\u17B6\u1780\u17CB \xB7 ", d.c.year, d.err ? " \xB7 \u17AF\u1780\u179F\u17B6\u179A\u1798\u17B6\u1793\u1794\u1789\u17D2\u17A0\u17B6" : "", " \xB7 ", /* @__PURE__ */ h("span", { className: "hint" }, "\u1793\u17B6\u17C6\u1785\u17BC\u179B ", String(d.c.savedAt).slice(0, 10))), /* @__PURE__ */ h("button", { className: "btn btn-danger", onClick: () => del(d.c.key) }, /* @__PURE__ */ h(Icon, { n: "Eraser", size: 16 }), "\u179B\u17BB\u1794"))))));
+  }
   const CC_GUIDE = {
     title: "\u179F\u17C1\u1785\u1780\u17D2\u178F\u17B8\u178E\u17C2\u1793\u17B6\u17C6\u1794\u17C6\u1796\u17C1\u1789\u178F\u17B6\u179A\u17B6\u1784\u1785\u17C6\u1793\u17BD\u1793\u179F\u17B7\u179F\u17D2\u179F\u178F\u17B6\u1798\u1790\u17D2\u1793\u17B6\u1780\u17CB",
     sub: "(\u179F\u1798\u17D2\u179A\u17B6\u1794\u17CB\u1782\u17D2\u179A\u17BC)",
@@ -3928,6 +4108,7 @@
     ["att", "\u17A2\u179C\u178F\u17D2\u178F\u1798\u17B6\u1793", "CalendarCheck"],
     ["honor", "\u1780\u17B7\u178F\u17D2\u178F\u17B7\u1799\u179F", "Trophy"],
     ["book", "\u179F\u17C0\u179C\u1797\u17C5\u179F\u17B7\u1780\u17D2\u1781\u17B6\u1782\u17B6\u179A\u17B7\u1780", "BookOpen"],
+    ["school", "\u1791\u17B7\u178A\u17D2\u178B\u1797\u17B6\u1796\u179F\u17B6\u179B\u17B6", "GraduationCap"],
     ["cc", "\u1785\u17C6\u1793\u17BD\u1793\u179F\u17B7\u179F\u17D2\u179F\u178F\u17B6\u1798\u1790\u17D2\u1793\u17B6\u1780\u17CB", "Table"],
     ["sec", "\u178F\u17B6\u179A\u17B6\u1784 Sec", "ChartBar"],
     ["extras", "\u1780\u17B6\u179B\u179C\u17B7\u1797\u17B6\u1782/\u179F\u1798\u17D2\u17A2\u17B6\u178F", "Clock"],
@@ -4153,7 +4334,7 @@
     if (!ready) return /* @__PURE__ */ h("div", { className: "empty", style: { padding: 60 } }, "\u1780\u17C6\u1796\u17BB\u1784\u1795\u17D2\u1791\u17BB\u1780\u1791\u17B7\u1793\u17D2\u1793\u1793\u17D0\u1799\u2026");
     const S = D.settings;
     const ctx = { D, E, S, mut, go, toast, ask, replaceAll, status, user: sess.role === "admin" ? "Admin" : sess.user, role: sess.role, readOnly, logout };
-    const Page = { home: Home, students: Students, entry: Entry, report: Report, att: Attendance, honor: Honor, book: BookPage, cc: ClassCountPage, access: AccessPage, sec: SecPage, extras: Extras, settings: SettingsPage, data: DataPage }[nav.p] || Home;
+    const Page = { home: Home, students: Students, entry: Entry, report: Report, att: Attendance, honor: Honor, book: BookPage, school: SchoolPage, cc: ClassCountPage, access: AccessPage, sec: SecPage, extras: Extras, settings: SettingsPage, data: DataPage }[nav.p] || Home;
     const saveNote = status === "saving" ? ["warn", "\u1780\u17C6\u1796\u17BB\u1784\u179A\u1780\u17D2\u179F\u17B6\u1791\u17BB\u1780\u2026"] : status === "error" ? ["bad", "\u179A\u1780\u17D2\u179F\u17B6\u1791\u17BB\u1780\u1798\u17B7\u1793\u1794\u17B6\u1793"] : Persist.mode === "memory" ? ["warn", "\u1798\u17B7\u1793\u179A\u1780\u17D2\u179F\u17B6\u1791\u17BB\u1780"] : ["ok", "\u1794\u17B6\u1793\u179A\u1780\u17D2\u179F\u17B6\u1791\u17BB\u1780"];
     const NavList = () => /* @__PURE__ */ h("nav", { "aria-label": "\u1798\u17BA\u1793\u17BB\u1799", style: { display: "grid", gap: 2 } }, NAV.filter((x) => x[0] !== "access" || sess.role === "admin" && window.claude && window.claude.use).map(([k, l, ic]) => /* @__PURE__ */ h("button", { key: k, className: "nav-item", "aria-current": nav.p === k ? "page" : void 0, onClick: () => go(k) }, /* @__PURE__ */ h(Icon, { n: ic, size: 18 }), l)), /* @__PURE__ */ h("button", { className: "nav-item", onClick: logout }, /* @__PURE__ */ h(Icon, { n: "LogOut", size: 18 }), "\u1785\u17B6\u1780\u1785\u17C1\u1789 (", sess.role === "admin" ? "Admin" : sess.user, ")"));
     return /* @__PURE__ */ h(Ctx.Provider, { value: ctx }, /* @__PURE__ */ h("div", { className: "app" }, /* @__PURE__ */ h("aside", { className: "sidebar" }, /* @__PURE__ */ h("div", { className: "brand" }, /* @__PURE__ */ h("div", { className: "brand-mark" }, /* @__PURE__ */ h(Icon, { n: "GraduationCap", size: 22 })), /* @__PURE__ */ h("div", null, /* @__PURE__ */ h("div", { className: "muol", style: { fontSize: 13 } }, "\u1790\u17D2\u1793\u17B6\u1780\u17CB\u1791\u17B8 ", S.className), /* @__PURE__ */ h("div", { className: "hint" }, S.school))), /* @__PURE__ */ h(NavList, null), /* @__PURE__ */ h("div", { className: "save-note" }, /* @__PURE__ */ h("span", { className: "dot " + saveNote[0] }), saveNote[1]), /* @__PURE__ */ h("button", { className: "btn btn-sm", style: { margin: "0 12px" }, onClick: flip }, /* @__PURE__ */ h(Icon, { n: "SunMoon", size: 14 }), "\u1794\u17D2\u178A\u17BC\u179A\u1796\u178E\u17CC\u1791\u17C6\u1796\u17D0\u179A")), /* @__PURE__ */ h("main", { className: "main" }, /* @__PURE__ */ h("div", { className: "mobilebar" }, /* @__PURE__ */ h("div", { className: "brand" }, /* @__PURE__ */ h("div", { className: "brand-mark", style: { width: 34, height: 34 } }, /* @__PURE__ */ h(Icon, { n: "GraduationCap", size: 18 })), /* @__PURE__ */ h("div", null, /* @__PURE__ */ h("div", { className: "muol", style: { fontSize: 12 } }, "\u1790\u17D2\u1793\u17B6\u1780\u17CB\u1791\u17B8 ", S.className), /* @__PURE__ */ h("div", { className: "save-note", style: { padding: 0 } }, /* @__PURE__ */ h("span", { className: "dot " + saveNote[0] }), saveNote[1]))), /* @__PURE__ */ h("button", { className: "btn btn-icon", onClick: flip, "aria-label": "\u1794\u17D2\u178A\u17BC\u179A\u1796\u178E\u17CC\u1791\u17C6\u1796\u17D0\u179A" }, /* @__PURE__ */ h(Icon, { n: "SunMoon", size: 18 }))), sess.role === "guest" ? /* @__PURE__ */ h("div", { className: "guest-bar" + (readOnly ? " ro" : ""), role: "status" }, readOnly ? sess.ro ? "\u1782\u178E\u1793\u17B8\u1797\u17D2\u1789\u17C0\u179C " + sess.user + " \u2014 \u1798\u17BE\u179B \u1793\u17B7\u1784\u1794\u17C4\u17C7\u1796\u17BB\u1798\u17D2\u1796\u1794\u17B6\u1793\u178F\u17C2\u1794\u17C9\u17BB\u178E\u17D2\u178E\u17C4\u17C7 (\u1798\u17B7\u1793\u17A2\u17B6\u1785\u1780\u17C2\u1791\u17B7\u1793\u17D2\u1793\u1793\u17D0\u1799)" : "\u1782\u178E\u1793\u17B8 " + sess.user + " \u1795\u17BB\u178F\u1780\u17C6\u178E\u178F\u17CB " + sess.exp + " \u2014 \u1793\u17C5\u178F\u17C2\u1798\u17BE\u179B \u1793\u17B7\u1784\u1794\u17C4\u17C7\u1796\u17BB\u1798\u17D2\u1796\u1794\u17B6\u1793 \u1794\u17C9\u17BB\u1793\u17D2\u178F\u17C2\u1798\u17B7\u1793\u17A2\u17B6\u1785\u1780\u17C2\u1791\u17B7\u1793\u17D2\u1793\u1793\u17D0\u1799\u1791\u17C0\u178F\u1791\u17C1" : "\u1782\u178E\u1793\u17B8\u1797\u17D2\u1789\u17C0\u179C " + sess.user + " \u2014 \u1795\u17BB\u178F\u1780\u17C6\u178E\u178F\u17CB " + (sess.exp || "\u2014") + (sess.exp ? " (\u1793\u17C5\u179F\u179B\u17CB " + Math.max(0, daysBetween(today, sess.exp)) + " \u1790\u17D2\u1784\u17C3)" : "")) : null, /* @__PURE__ */ h(Page, { key: nav.p, args: nav.a })), /* @__PURE__ */ h("div", { className: "tabbar", role: "tablist" }, TABS.map((k) => {

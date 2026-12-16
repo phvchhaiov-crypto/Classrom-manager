@@ -1,4 +1,4 @@
-ការដំឡើងលើ GitHub Pages (កំណែ v34)
+ការដំឡើងលើ GitHub Pages (កំណែ v36)
 1. បង្កើត Repository ថ្មី (Public) នៅ github.com
 2. ចុច Add file > Upload files រួចទាញឯកសារទាំងអស់ក្នុង zip នេះ (index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png) ចូល ហើយ Commit
 3. Settings > Pages > Source: Deploy from a branch > Branch: main / (root) > Save
